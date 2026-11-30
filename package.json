@@ -8,8 +8,8 @@
     "build:player": "docker build scripts/player --output public/play",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier \"**/*.{css,html,json,md,mjs,ts,yml}\" --write",
-    "format:check": "prettier \"**/*.{css,html,json,md,mjs,ts,yml}\" --check",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test:types": "tsc --noEmit"
   },
   "devDependencies": {
@@ -23,10 +23,10 @@
     "eslint": "^10.6.0",
     "mprocs": "^0.9.6",
     "ofetch": "2.0.0-alpha.3",
+    "oxfmt": "^0.80.0",
     "postcss": "^8.5.16",
     "postcss-custom-media": "^12.0.1",
     "postcss-nesting": "^14.0.0",
-    "prettier": "^3.9.4",
     "typescript": "^6.0.3",
     "unocss": "^66.7.4",
     "vite": "^8.1.3",
