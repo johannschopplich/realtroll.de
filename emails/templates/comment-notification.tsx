@@ -11,26 +11,26 @@ import {
   Row,
   Section,
   Text,
-} from "@react-email/components";
-import { If } from "./components/If";
+} from '@react-email/components'
+import { If } from './components/If'
 
-const logoUrl = "https://realtroll.de/assets/img/icons/favicon-48.png";
+const logoUrl = 'https://realtroll.de/assets/img/icons/favicon-48.png'
 
 const fontFamily =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 export const CommentNotificationEmailProps = [
-  "name",
-  "articleTitle",
-  "time",
-  "preview",
-  "moderateUrl",
-  "viewUrl",
-  "parentName",
-  "parentExcerpt",
-] as const;
+  'name',
+  'articleTitle',
+  'time',
+  'preview',
+  'moderateUrl',
+  'viewUrl',
+  'parentName',
+  'parentExcerpt',
+] as const
 
-type Props = Record<(typeof CommentNotificationEmailProps)[number], string>;
+type Props = Record<(typeof CommentNotificationEmailProps)[number], string>
 
 export function CommentNotificationEmail({
   name,
@@ -47,33 +47,27 @@ export function CommentNotificationEmail({
       <Head />
       {/* Preheader: the inbox line previews the actual comment, not the subject. */}
       <Preview>{preview}</Preview>
-      <Body style={{ margin: 0, backgroundColor: "#ffffff" }}>
+      <Body style={{ margin: 0, backgroundColor: '#ffffff' }}>
         <Container
           style={{
-            maxWidth: "520px",
-            margin: "0 auto",
-            padding: "24px",
+            maxWidth: '520px',
+            margin: '0 auto',
+            padding: '24px',
             fontFamily,
-            color: "#1c1917",
+            color: '#1c1917',
           }}
         >
           <Row>
-            <Column style={{ width: "28px", verticalAlign: "middle" }}>
-              <Img
-                src={logoUrl}
-                width={24}
-                height={24}
-                alt=""
-                style={{ display: "block" }}
-              />
+            <Column style={{ width: '28px', verticalAlign: 'middle' }}>
+              <Img src={logoUrl} width={24} height={24} alt="" style={{ display: 'block' }} />
             </Column>
-            <Column style={{ verticalAlign: "middle", paddingLeft: "8px" }}>
+            <Column style={{ verticalAlign: 'middle', paddingLeft: '8px' }}>
               <Text
                 style={{
                   margin: 0,
-                  fontSize: "13px",
-                  letterSpacing: "0.02em",
-                  color: "#57534d",
+                  fontSize: '13px',
+                  letterSpacing: '0.02em',
+                  color: '#57534d',
                 }}
               >
                 realtroll.de
@@ -83,36 +77,36 @@ export function CommentNotificationEmail({
 
           <Text
             style={{
-              marginTop: "24px",
-              marginBottom: "2px",
-              fontSize: "16px",
+              marginTop: '24px',
+              marginBottom: '2px',
+              fontSize: '16px',
               fontWeight: 600,
             }}
           >
             Neuer Kommentar von {name}
           </Text>
-          <Text style={{ margin: 0, fontSize: "14px", color: "#57534d" }}>
+          <Text style={{ margin: 0, fontSize: '14px', color: '#57534d' }}>
             zu „{articleTitle}“ · {time} Uhr
           </Text>
 
           <If name="parentName" value={parentName}>
             <Section
               style={{
-                marginTop: "16px",
-                paddingLeft: "14px",
-                borderLeft: "3px solid #e7e5e4",
+                marginTop: '16px',
+                paddingLeft: '14px',
+                borderLeft: '3px solid #e7e5e4',
               }}
             >
-              <Text style={{ margin: 0, fontSize: "13px", color: "#57534d" }}>
+              <Text style={{ margin: 0, fontSize: '13px', color: '#57534d' }}>
                 Antwort auf {parentName}
               </Text>
               <Text
                 style={{
-                  marginTop: "2px",
+                  marginTop: '2px',
                   marginBottom: 0,
-                  fontSize: "13px",
-                  lineHeight: "1.5",
-                  color: "#57534d",
+                  fontSize: '13px',
+                  lineHeight: '1.5',
+                  color: '#57534d',
                 }}
               >
                 {parentExcerpt}
@@ -122,53 +116,53 @@ export function CommentNotificationEmail({
 
           <Section
             style={{
-              marginTop: "16px",
-              paddingLeft: "14px",
-              borderLeft: "3px solid #bd3900",
+              marginTop: '16px',
+              paddingLeft: '14px',
+              borderLeft: '3px solid #bd3900',
             }}
           >
             <Text
               style={{
                 margin: 0,
-                fontSize: "15px",
-                lineHeight: "1.55",
-                whiteSpace: "pre-wrap",
-                wordBreak: "break-word",
+                fontSize: '15px',
+                lineHeight: '1.55',
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
               }}
             >
               {preview}
             </Text>
           </Section>
 
-          <Section style={{ marginTop: "24px" }}>
+          <Section style={{ marginTop: '24px' }}>
             <Button
               href={viewUrl}
               style={{
-                padding: "10px 16px",
-                backgroundColor: "#bd3900",
-                border: "2px solid #9a2e00",
-                borderRadius: "4px",
-                color: "#ffffff",
-                fontSize: "15px",
+                padding: '10px 16px',
+                backgroundColor: '#bd3900',
+                border: '2px solid #9a2e00',
+                borderRadius: '4px',
+                color: '#ffffff',
+                fontSize: '15px',
                 fontWeight: 600,
-                lineHeight: "1",
-                display: "inline-block",
-                textDecoration: "none",
-                textAlign: "center",
-                verticalAlign: "middle",
+                lineHeight: '1',
+                display: 'inline-block',
+                textDecoration: 'none',
+                textAlign: 'center',
+                verticalAlign: 'middle',
               }}
             >
               Im Artikel ansehen
             </Button>
             {/* Keep separator and link glued: on a narrow wrap they drop to a
                 second line together instead of orphaning the middot. */}
-            <span style={{ whiteSpace: "nowrap", verticalAlign: "middle" }}>
+            <span style={{ whiteSpace: 'nowrap', verticalAlign: 'middle' }}>
               <span
                 aria-hidden="true"
                 style={{
-                  padding: "0 10px",
-                  fontSize: "14px",
-                  color: "#a6a09b",
+                  padding: '0 10px',
+                  fontSize: '14px',
+                  color: '#a6a09b',
                 }}
               >
                 ·
@@ -176,9 +170,9 @@ export function CommentNotificationEmail({
               <Link
                 href={moderateUrl}
                 style={{
-                  fontSize: "14px",
-                  color: "#57534d",
-                  textDecorationLine: "underline",
+                  fontSize: '14px',
+                  color: '#57534d',
+                  textDecorationLine: 'underline',
                 }}
               >
                 Im Panel moderieren
@@ -188,21 +182,20 @@ export function CommentNotificationEmail({
         </Container>
       </Body>
     </Html>
-  );
+  )
 }
 
 CommentNotificationEmail.PreviewProps = {
-  name: "Dat-Sarab",
-  articleTitle: "Nachbarlicht: die neue Demo",
-  time: "05.07.2026 14:32",
+  name: 'Dat-Sarab',
+  articleTitle: 'Nachbarlicht: die neue Demo',
+  time: '05.07.2026 14:32',
   preview:
-    "Ich hänge gerade am Gerätepuzzle im Maschinenraum der Amaltheia – die Bauteile lassen sich partout nicht in die richtige Reihenfolge schieben. Übersehe ich einen Hinweis, oder braucht es einen bestimmten Kniff? Ansonsten: Der kompakte Einstieg zieht einen sofort rein, großartig!",
-  moderateUrl: "https://realtroll.de/panel/pages/blog+nachbarlicht-demo",
-  viewUrl:
-    "https://realtroll.de/panel/kommentar/pR3aXtsq7mF2/comment-7f3a2c9b1e4d8a60",
-  parentName: "Kelven",
+    'Ich hänge gerade am Gerätepuzzle im Maschinenraum der Amaltheia – die Bauteile lassen sich partout nicht in die richtige Reihenfolge schieben. Übersehe ich einen Hinweis, oder braucht es einen bestimmten Kniff? Ansonsten: Der kompakte Einstieg zieht einen sofort rein, großartig!',
+  moderateUrl: 'https://realtroll.de/panel/pages/blog+nachbarlicht-demo',
+  viewUrl: 'https://realtroll.de/panel/kommentar/pR3aXtsq7mF2/comment-7f3a2c9b1e4d8a60',
+  parentName: 'Kelven',
   parentExcerpt:
-    "Die Abstimmung zwischen Geschichte und Spielmechanik ist dir wieder sehr gelungen – besonders die Schiebeaufgaben, um etwas zusammenzubauen.",
-} satisfies Props;
+    'Die Abstimmung zwischen Geschichte und Spielmechanik ist dir wieder sehr gelungen – besonders die Schiebeaufgaben, um etwas zusammenzubauen.',
+} satisfies Props
 
-export default CommentNotificationEmail;
+export default CommentNotificationEmail

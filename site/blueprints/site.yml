@@ -25,7 +25,7 @@ tabs:
         create: false
         layout: table
         image: false
-        info: "{{ page.parent.title }}"
+        info: '{{ page.parent.title }}'
         empty: Noch keine Kommentare
 
   games:
@@ -53,7 +53,7 @@ tabs:
           footerColumns:
             label: Spalten
             type: structure
-            text: "{{ heading }}"
+            text: '{{ heading }}'
             empty: Noch keine Spalten angelegt.
             help: Jede Zeile wird zu einer Footer-Spalte – mit Überschrift und den darunter verlinkten Seiten. Reihenfolge frei sortierbar.
             fields:
@@ -70,7 +70,7 @@ tabs:
           social:
             label: Social-Media
             type: structure
-            text: "{{ platform }}"
+            text: '{{ platform }}'
             empty: Noch keine Profile verlinkt.
             fields:
               platform:

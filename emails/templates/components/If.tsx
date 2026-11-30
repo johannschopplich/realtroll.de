@@ -1,11 +1,11 @@
-import type * as React from "react";
-import { createContext, useContext } from "react";
+import type * as React from 'react'
+import { createContext, useContext } from 'react'
 
 /**
  * Flipped to true only by the precompile script. It switches `If` from the dev
  * preview (render the children) to build output (emit the markers).
  */
-export const PrecompileContext = createContext(false);
+export const PrecompileContext = createContext(false)
 
 /**
  * Precompile: emits a `{#name}…{/name}` block the precompile rewrites into a PHP
@@ -17,9 +17,9 @@ export function If({
   value,
   children,
 }: {
-  name: string;
-  value: unknown;
-  children: React.ReactNode;
+  name: string
+  value: unknown
+  children: React.ReactNode
 }) {
   if (useContext(PrecompileContext)) {
     return (
@@ -28,8 +28,8 @@ export function If({
         {children}
         {`{/${name}}`}
       </>
-    );
+    )
   }
 
-  return value ? <>{children}</> : null;
+  return value ? <>{children}</> : null
 }

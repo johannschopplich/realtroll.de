@@ -1,8 +1,8 @@
 @layer foundations {
   .prose {
     --un-prose-font-mono:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+      monospace;
     --un-prose-code-font-size: 0.875em;
 
     & > :where(*:not(:last-child)):not(:where(.not-prose, .not-prose *)) {
@@ -79,7 +79,7 @@
 
     & :where(:not(pre) > code):not(:where(.not-prose, .not-prose *))::before,
     & :where(:not(pre) > code):not(:where(.not-prose, .not-prose *))::after {
-      content: "`";
+      content: '`';
     }
 
     & :where(pre):not(:where(.not-prose, .not-prose *)) {
@@ -100,15 +100,9 @@
     }
 
     &
-      :where(
-        a code,
-        h1 code,
-        h2 code,
-        h3 code,
-        h4 code,
-        blockquote code,
-        thead th code
-      ):not(:where(.not-prose, .not-prose *)) {
+      :where(a code, h1 code, h2 code, h3 code, h4 code, blockquote code, thead th code):not(
+        :where(.not-prose, .not-prose *)
+      ) {
       color: inherit;
     }
 
@@ -146,10 +140,7 @@
 
     & :where(thead):not(:where(.not-prose, .not-prose *)) {
       border-bottom-width: 1px;
-      border-bottom-color: var(
-        --un-prose-th-borders,
-        var(--un-prose-borders, currentcolor)
-      );
+      border-bottom-color: var(--un-prose-th-borders, var(--un-prose-borders, currentcolor));
     }
 
     & :where(thead th):not(:where(.not-prose, .not-prose *)) {
@@ -160,10 +151,7 @@
 
     & :where(tbody tr):not(:where(.not-prose, .not-prose *)) {
       border-bottom-width: 1px;
-      border-bottom-color: var(
-        --un-prose-td-borders,
-        var(--un-prose-borders, currentcolor)
-      );
+      border-bottom-color: var(--un-prose-td-borders, var(--un-prose-borders, currentcolor));
     }
 
     & :where(tbody tr:last-child):not(:where(.not-prose, .not-prose *)) {

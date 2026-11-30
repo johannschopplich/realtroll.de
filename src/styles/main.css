@@ -1,11 +1,11 @@
 @layer properties, theme, base, icons, foundations, components, shortcuts, default;
 
-@import "uno.css";
+@import 'uno.css';
 
-@import "base/base.css";
-@import "base/prose.css";
-@import "components/prose.css";
-@import "components/article.css";
-@import "components/blog.css";
-@import "components/lite-youtube.css";
-@import "components/skip-link.css";
+@import 'base/base.css';
+@import 'base/prose.css';
+@import 'components/prose.css';
+@import 'components/article.css';
+@import 'components/blog.css';
+@import 'components/lite-youtube.css';
+@import 'components/skip-link.css';

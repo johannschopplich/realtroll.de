@@ -1,13 +1,13 @@
-import * as fsp from "node:fs/promises";
-import * as path from "node:path";
-import { cwd } from "node:process";
-import { render } from "@react-email/components";
-import * as React from "react";
+import * as fsp from 'node:fs/promises'
+import * as path from 'node:path'
+import { cwd } from 'node:process'
+import { render } from '@react-email/components'
+import * as React from 'react'
 import {
   CommentNotificationEmail,
   CommentNotificationEmailProps,
-} from "../templates/comment-notification";
-import { PrecompileContext } from "../templates/components/If";
+} from '../templates/comment-notification'
+import { PrecompileContext } from '../templates/components/If'
 
 // Renders the template once with `{token}` placeholder props (React would
 // entity-escape literal PHP tags), then rewrites the tokens to esc()'d PHP –
@@ -15,7 +15,7 @@ import { PrecompileContext } from "../templates/components/If";
 
 const placeholderProps = Object.fromEntries(
   CommentNotificationEmailProps.map((propName) => [propName, `{${propName}}`]),
-) as Record<(typeof CommentNotificationEmailProps)[number], string>;
+) as Record<(typeof CommentNotificationEmailProps)[number], string>
 
 let html = await render(
   React.createElement(
@@ -23,31 +23,28 @@ let html = await render(
     { value: true },
     React.createElement(CommentNotificationEmail, placeholderProps),
   ),
-);
+)
 
 const replacements: [string, string][] = [
-  ["{/parentName}", "<?php endif ?>"],
-  ["{#parentName}", "<?php if ($parentName !== null): ?>"],
-  ["{name}", "<?= esc($name) ?>"],
-  ["{articleTitle}", "<?= esc($article->title()->value()) ?>"],
-  [
-    "{time}",
-    "<?= esc((string)($comment->date()->toDate('d.m.Y H:i') ?? '')) ?>",
-  ],
-  ["{preview}", "<?= esc($preview) ?>"],
-  ["{moderateUrl}", "<?= esc($moderateUrl) ?>"],
-  ["{viewUrl}", "<?= esc($viewUrl) ?>"],
-  ["{parentName}", "<?= esc($parentName) ?>"],
-  ["{parentExcerpt}", "<?= esc((string)$parentExcerpt) ?>"],
-];
+  ['{/parentName}', '<?php endif ?>'],
+  ['{#parentName}', '<?php if ($parentName !== null): ?>'],
+  ['{name}', '<?= esc($name) ?>'],
+  ['{articleTitle}', '<?= esc($article->title()->value()) ?>'],
+  ['{time}', "<?= esc((string)($comment->date()->toDate('d.m.Y H:i') ?? '')) ?>"],
+  ['{preview}', '<?= esc($preview) ?>'],
+  ['{moderateUrl}', '<?= esc($moderateUrl) ?>'],
+  ['{viewUrl}', '<?= esc($viewUrl) ?>'],
+  ['{parentName}', '<?= esc($parentName) ?>'],
+  ['{parentExcerpt}', '<?= esc((string)$parentExcerpt) ?>'],
+]
 
 for (const [token, php] of replacements) {
-  html = html.replaceAll(token, php);
+  html = html.replaceAll(token, php)
 }
 
-const unresolvedTokens = html.match(/\{[#/]?\w+\}/g);
+const unresolvedTokens = html.match(/\{[#/]?\w+\}/g)
 if (unresolvedTokens) {
-  throw new Error(`Unmapped template tokens: ${unresolvedTokens.join(", ")}`);
+  throw new Error(`Unmapped template tokens: ${unresolvedTokens.join(', ')}`)
 }
 
 const header = `
@@ -66,13 +63,13 @@ const header = `
  * @var string|null $parentExcerpt
  */
 ?>
-`.trimStart();
+`.trimStart()
 
 const outputFile = path.resolve(
   import.meta.dirname,
-  "../../site/templates/emails/comment-notification.html.php",
-);
+  '../../site/templates/emails/comment-notification.html.php',
+)
 
-await fsp.writeFile(outputFile, `${header}${html}\n`, "utf-8");
+await fsp.writeFile(outputFile, `${header}${html}\n`, 'utf-8')
 
-console.log(`Compiled ${path.relative(cwd(), outputFile)}`);
+console.log(`Compiled ${path.relative(cwd(), outputFile)}`)

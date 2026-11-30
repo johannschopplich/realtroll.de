@@ -18,13 +18,13 @@ fields:
   scale:
     label: Vergrößerung
     type: toggles
-    default: "1"
+    default: '1'
     options:
-      - value: "1"
+      - value: '1'
         text: Original
-      - value: "2"
+      - value: '2'
         text: 2×
-      - value: "3"
+      - value: '3'
         text: 3×
     width: 1/2
     help: Vergrößert kleine Pixelgrafiken in ganzen Stufen.

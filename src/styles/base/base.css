@@ -8,8 +8,8 @@
         (var(--un-fluid-max-width) - var(--un-fluid-min-width))
     );
 
-    --un-font-family-normal: "Iosevka Slab Web", monospace;
-    --un-font-family-heading: "PP Mondwest", monospace;
+    --un-font-family-normal: 'Iosevka Slab Web', monospace;
+    --un-font-family-heading: 'PP Mondwest', monospace;
     --un-line-height-normal: 1.5;
     --un-line-height-heading: 1.25;
 
@@ -62,10 +62,7 @@
     min-width: calc(1px * var(--un-fluid-min-width));
     font-size: calc(
       ((var(--un-fluid-min-font-size, 16) / 16) * 1rem) +
-        (
-          var(--un-fluid-max-font-size, 18) - var(--un-fluid-min-font-size, 16)
-        ) *
-        var(--un-fluid-bp)
+        (var(--un-fluid-max-font-size, 18) - var(--un-fluid-min-font-size, 16)) * var(--un-fluid-bp)
     );
     background-color: var(--un-color-background);
     overflow-x: hidden;
@@ -125,7 +122,7 @@
   }
 
   /* A skip-link target such as `main` takes focus without being a control. */
-  [tabindex="-1"]:focus-visible {
+  [tabindex='-1']:focus-visible {
     outline: none;
   }
 
@@ -146,6 +143,6 @@
   }
 
   .bg-starfield {
-    background: url("/assets/img/bg-pattern.svg?v2") center top repeat fixed;
+    background: url('/assets/img/bg-pattern.svg?v2') center top repeat fixed;
   }
 }

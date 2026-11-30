@@ -1,1 +1,1 @@
-export * from "./timestamps.ts";
+export * from './timestamps.ts'
