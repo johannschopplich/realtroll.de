@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "dev": "rm -rf public/dist && mprocs",
+    "dev": "rm -rf public/dist && dekit up && dekit attach",
     "build": "unocss && vite build",
     "build:player": "docker build scripts/player --output public/play",
     "lint": "eslint .",
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.1.0",
+    "@dekit/cli": "^0.10.3",
     "@iconify-json/dinkie-icons": "^1.2.0",
     "@types/node": "^26.1.0",
     "@unocss/cli": "^66.7.4",
@@ -21,7 +22,6 @@
     "@unocss/preset-icons": "^66.7.4",
     "@unocss/preset-wind4": "^66.7.4",
     "eslint": "^10.6.0",
-    "mprocs": "^0.9.6",
     "ofetch": "2.0.0-alpha.3",
     "oxfmt": "^0.80.0",
     "postcss": "^8.5.16",

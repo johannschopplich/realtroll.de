@@ -169,6 +169,9 @@ importers:
       '@antfu/eslint-config':
         specifier: ^9.1.0
         version: 9.1.0(@typescript-eslint/rule-tester@8.62.1(eslint@10.6.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.62.1(typescript@6.0.3))(@typescript-eslint/utils@8.62.1(eslint@10.6.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.39)(eslint@10.6.0(jiti@2.7.0))(typescript@6.0.3)
+      '@dekit/cli':
+        specifier: ^0.10.3
+        version: 0.10.3
       '@iconify-json/dinkie-icons':
         specifier: ^1.2.0
         version: 1.2.0
@@ -190,9 +193,6 @@ importers:
       eslint:
         specifier: ^10.6.0
         version: 10.6.0(jiti@2.7.0)
-      mprocs:
-        specifier: ^0.9.6
-        version: 0.9.6
       ofetch:
         specifier: 2.0.0-alpha.3
         version: 2.0.0-alpha.3
@@ -401,6 +401,36 @@ packages:
     engines: {node: '>=20.19.0'}
     peerDependencies:
       postcss-selector-parser: ^7.1.1
+
+  '@dekit/cli@0.10.3':
+    resolution: {integrity: sha512-0iF5B/FkfmPhHKDuOrK6FuUEatGMEFSLlTFTIFbAWZpCP1Md9PPuz9Op7rod0u7Y2jK0Gutxvdx9mz/DG5f/7g==}
+    engines: {node: '>=16'}
+    hasBin: true
+
+  '@dekit/dekit-darwin-arm64@0.10.3':
+    resolution: {integrity: sha512-s/U6EigQGKpYmktZkOBn7kS5n8NqSpGma99XA0GiXiHiWbRWPRCc1U5SsarmKt/3f+N/wWOMOizXX/LXTqB/HA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@dekit/dekit-darwin-x64@0.10.3':
+    resolution: {integrity: sha512-r4PsSKTLjXjjtkPJN+tZgBZOr29/e0R3yzJ8PZ70E7O6HNM4EDzMU3eWhDC6rfWnvzyPmSzHwhMr29zA5WqkcQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@dekit/dekit-linux-arm64@0.10.3':
+    resolution: {integrity: sha512-mxggQB24mZ7xOiJlGz1fQ0Av9VKUhwRd3z2/iVRQcICBccxt9KVAqImEf3uxm/QN+bmLTVJqk13BUKoVEyWbVg==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@dekit/dekit-linux-x64@0.10.3':
+    resolution: {integrity: sha512-CIfA2LbsLWHBqsc9tnUpyzQVpdHVHsG7v1hBCtvtIuQFkXxazowpYS33MbhJw/Gg4NazKTxoyko4xueu4w2O9A==}
+    cpu: [x64]
+    os: [linux]
+
+  '@dekit/dekit-win32-x64@0.10.3':
+    resolution: {integrity: sha512-J0HzC8mMN34dYVV+GU/PKal811Y7WU+XIQlOtuDNrQuAoRla/to8eE7ss4MAiGOBjJ9s/OZy1DLWB3kutabvvw==}
+    cpu: [x64]
+    os: [win32]
 
   '@e18e/eslint-plugin@0.5.1':
     resolution: {integrity: sha512-mqUozeyNI9xvJbjrOO7y765dT7Kud3bwCm/DHwctxdEngPdJWQaS9BNGgpM1wCCzZfOtlKQh4ZRhm3VRomT9KA==}
@@ -2836,11 +2866,6 @@ packages:
   module-replacements@3.0.0:
     resolution: {integrity: sha512-tHIZqde+RlyNRobAIjfcH5UIgIrEbZbDGRL6J/x+HERX/g8O9mrm0p6knJbsTXmQtDvZ+eFP+xfOP3/9jHk6YA==}
 
-  mprocs@0.9.6:
-    resolution: {integrity: sha512-sEwB5XD3/rReB47h0YbN2L5fXOLcMjF8sOEDTMr/daCLyVZfU4CegbanxO0ybiaFx0MQ/nV7yzOHmprmy2Wq9w==}
-    engines: {node: '>=0.10.0'}
-    hasBin: true
-
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -3599,6 +3624,29 @@ snapshots:
   '@csstools/selector-specificity@6.0.0(postcss-selector-parser@7.1.4)':
     dependencies:
       postcss-selector-parser: 7.1.4
+
+  '@dekit/cli@0.10.3':
+    optionalDependencies:
+      '@dekit/dekit-darwin-arm64': 0.10.3
+      '@dekit/dekit-darwin-x64': 0.10.3
+      '@dekit/dekit-linux-arm64': 0.10.3
+      '@dekit/dekit-linux-x64': 0.10.3
+      '@dekit/dekit-win32-x64': 0.10.3
+
+  '@dekit/dekit-darwin-arm64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-darwin-x64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-linux-arm64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-linux-x64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-win32-x64@0.10.3':
+    optional: true
 
   '@e18e/eslint-plugin@0.5.1(eslint@10.6.0(jiti@2.7.0))':
     dependencies:
@@ -5933,8 +5981,6 @@ snapshots:
       ufo: 1.6.4
 
   module-replacements@3.0.0: {}
-
-  mprocs@0.9.6: {}
 
   mrmime@2.0.1: {}
 

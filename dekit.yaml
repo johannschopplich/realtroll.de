@@ -1,4 +1,4 @@
-procs:
+tasks:
   unocss:
     cmd: [pnpm, unocss, --watch]
     autostart: true
