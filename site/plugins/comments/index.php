@@ -43,7 +43,7 @@ App::plugin('realtroll/comments', [
                     'pattern' => 'kommentar/(:any)/(:any)',
                     'action'  => function (string $articleUuid, string $commentSlug) {
                         try {
-                            $article = Uuid::for('page://' . $articleUuid)?->model();
+                            $article = Uuid::from('page://' . $articleUuid)?->model();
                         } catch (Throwable) {
                             $article = null;
                         }
@@ -146,8 +146,7 @@ App::plugin('realtroll/comments', [
                 return Response::json(
                     ['csrf' => $kirby->csrf()],
                     200,
-                    null,
-                    ['Cache-Control' => 'no-store']
+                    headers: ['Cache-Control' => 'no-store']
                 );
             },
         ],

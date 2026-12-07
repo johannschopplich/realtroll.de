@@ -12,7 +12,7 @@ use Kirby\Uuid\Uuid;
  * Two-level threading over one article's loaded comment set.
  *
  * Membership in the set is the visibility check – no lookup ever widens past
- * it. Never resolve via `Uuid::for()->model()` or `Pages::find()`: both crawl
+ * it. Never resolve via `Uuid::from()->model()` or `Pages::find()`: both crawl
  * the whole site tree on a cache miss (exactly the orphan case), and the
  * write side runs on the unauthenticated pre-Turnstile path.
  */

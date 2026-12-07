@@ -122,7 +122,7 @@ final class SubmissionGuards
         }
 
         try {
-            $model = Uuid::for($pageUuid)?->model();
+            $model = Uuid::from($pageUuid, 'page')?->model();
         } catch (Throwable) {
             return null;
         }
