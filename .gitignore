@@ -8,7 +8,6 @@ docs
 .php-cs-fixer.cache
 
 # Kirby
-.lock
 public/media/*
 !public/media/index.html
 storage/accounts/*
