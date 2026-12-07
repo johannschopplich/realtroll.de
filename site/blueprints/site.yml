@@ -63,7 +63,7 @@ tabs:
                 required: true
               links:
                 label: Seiten
-                type: pages
+                type: pagepicker
                 query: site.index.filterBy("template", "!=", "article")
                 image:
                   back: white

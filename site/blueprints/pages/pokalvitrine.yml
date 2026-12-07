@@ -47,13 +47,13 @@ tabs:
                 width: 4/6
               games:
                 label: Spiele
-                type: pages
+                type: pagepicker
                 query: site.find("spiele").children
                 image:
                   back: white
               badges:
                 label: Abzeichen
-                type: files
+                type: filepicker
                 query: page.images
                 uploads:
                   template: image

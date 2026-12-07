@@ -1,5 +1,5 @@
 label: Vorschaubild
-type: files
+type: filepicker
 query: page.files.template("image")
 uploads:
   template: image

@@ -5,7 +5,7 @@ preview: fields
 fields:
   image:
     label: Face-Icon
-    type: files
+    type: filepicker
     query: page.files.template("image")
     uploads: image
     multiple: false

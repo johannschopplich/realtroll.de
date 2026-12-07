@@ -58,7 +58,7 @@ tabs:
             fields:
               logo:
                 label: Logo
-                type: files
+                type: filepicker
                 multiple: false
                 query: page.files.template("image")
                 uploads: image
@@ -69,7 +69,7 @@ tabs:
                 help: Nur bei dunkler Schrift aktivieren.
               heroScreenshot:
                 label: Titelbild
-                type: files
+                type: filepicker
                 multiple: false
                 query: page.screenshots
                 uploads: false

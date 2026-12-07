@@ -46,12 +46,12 @@ columns:
         required: true
       author:
         label: Als Entwickler markieren
-        type: users
+        type: userpicker
         max: 1
         help: Verknüpft den Kommentar mit deinem Panel-Konto und zeigt das Entwickler-Abzeichen. Nur für eigene Antworten setzen.
       parentId:
         label: Antwort auf
-        type: pages
+        type: pagepicker
         image: false
         disabled: true
         help: Interne Referenz auf den übergeordneten Kommentar. Wird automatisch gesetzt.
