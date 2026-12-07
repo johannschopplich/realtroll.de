@@ -18,7 +18,7 @@ This rebuild replaces it. Every game is playable right in the browser, the 447-p
 
 ## How It's Built
 
-- [Kirby 5](https://getkirby.com) – flat-file CMS, content as folders and text files
+- [Kirby 6](https://getkirby.com) – flat-file CMS, content as folders and text files
 - [UnoCSS](https://unocss.dev) (preset-wind4) + [Vite](https://vite.dev) + TypeScript – styling and frontend build
 - [EasyRPG Player](https://easyrpg.org) (WebAssembly) – runs the games in the browser
 - [kirby-helpers](https://github.com/johannschopplich/kirby-helpers) – metadata, redirects, and env helpers
