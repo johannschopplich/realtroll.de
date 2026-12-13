@@ -89,7 +89,7 @@ final class CommentPageTest extends KirbyTestCase
     }
 
     #[Test]
-    public function display_name_returns_the_stored_name_for_a_visitor_comment(): void
+    public function displayName_returns_the_stored_name_for_a_visitor_comment(): void
     {
         $comment = $this->comment('comment-visitor');
 
@@ -98,13 +98,13 @@ final class CommentPageTest extends KirbyTestCase
     }
 
     #[Test]
-    public function display_name_prefers_the_live_account_name_for_a_developer_reply(): void
+    public function displayName_prefers_the_live_account_name_for_a_developer_reply(): void
     {
         $this->assertSame('real Troll', $this->comment('comment-developer')->displayName());
     }
 
     #[Test]
-    public function display_name_falls_back_to_the_stored_name_for_a_nameless_account(): void
+    public function displayName_falls_back_to_the_stored_name_for_a_nameless_account(): void
     {
         $comment = $this->comment('comment-nameless-developer');
 
@@ -114,7 +114,7 @@ final class CommentPageTest extends KirbyTestCase
     }
 
     #[Test]
-    public function display_name_falls_back_to_the_stored_name_for_a_deleted_account(): void
+    public function displayName_falls_back_to_the_stored_name_for_a_deleted_account(): void
     {
         $comment = $this->comment('comment-deleted-developer');
 
@@ -123,7 +123,7 @@ final class CommentPageTest extends KirbyTestCase
     }
 
     #[Test]
-    public function a_comment_created_with_create_child_keeps_the_seconds_of_its_date(): void
+    public function a_comment_created_with_createChild_keeps_the_seconds_of_its_date(): void
     {
         $comment = $this->app->impersonate('kirby', fn () => $this->app->page('blog/artikel-a')->createChild([
             'slug'     => 'comment-created',

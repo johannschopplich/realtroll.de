@@ -140,7 +140,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function rejects_an_article_with_comments_enabled_false(): void
+    public function rejects_an_article_with_commentsEnabled_false(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['pageUuid' => 'page://article-locked']));
 
@@ -148,7 +148,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function accepts_an_article_without_a_comments_enabled_field(): void
+    public function accepts_an_article_without_a_commentsEnabled_field(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['pageUuid' => 'page://article-nofield']));
 
@@ -156,7 +156,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function rejects_a_page_uuid_that_is_not_an_article(): void
+    public function rejects_a_pageUuid_that_is_not_an_article(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['pageUuid' => 'page://c-top']));
 
@@ -164,7 +164,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function rejects_an_empty_page_uuid(): void
+    public function rejects_an_empty_pageUuid(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['pageUuid' => '']));
 
@@ -172,7 +172,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function rejects_a_page_uuid_of_a_missing_page(): void
+    public function rejects_a_pageUuid_of_a_missing_page(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['pageUuid' => 'page://ghost']));
 
@@ -327,7 +327,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function passes_the_resolved_parent_id_into_the_verdict(): void
+    public function passes_the_resolved_parentId_into_the_verdict(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['parentId' => 'page://c-top']));
 
@@ -336,7 +336,7 @@ final class SubmissionGuardsTest extends KirbyTestCase
     }
 
     #[Test]
-    public function promotes_an_unresolvable_parent_id_instead_of_rejecting(): void
+    public function promotes_an_unresolvable_parentId_instead_of_rejecting(): void
     {
         $verdict = $this->guards()->evaluate($this->request(['parentId' => 'page://ghost']));
 

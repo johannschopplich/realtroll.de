@@ -167,7 +167,7 @@ final class CommentThreadTest extends KirbyTestCase
     }
 
     #[Test]
-    public function a_reply_nests_under_a_parent_id_stored_as_a_yaml_list(): void
+    public function a_reply_nests_under_a_parentId_stored_as_a_yaml_list(): void
     {
         $parent = $this->thread()->parentOf($this->comment('comment-list-reply'));
 
@@ -176,7 +176,7 @@ final class CommentThreadTest extends KirbyTestCase
     }
 
     #[Test]
-    public function a_reply_created_with_create_child_nests_under_its_thread_opener(): void
+    public function a_reply_created_with_createChild_nests_under_its_thread_opener(): void
     {
         $reply = $this->app->impersonate('kirby', fn () => $this->app->page('blog/artikel-a')->createChild([
             'slug'     => 'comment-created',
