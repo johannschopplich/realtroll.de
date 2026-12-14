@@ -3,7 +3,6 @@
 use Kirby\Toolkit\Xml;
 
 echo '<?xml version="1.0" encoding="utf-8"?>';
-echo "\n" . '<?xml-stylesheet type="text/xsl" href="/feeds/rss.xsl"?>';
 ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
