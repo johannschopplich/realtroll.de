@@ -47,7 +47,12 @@ final class CommentNotification
                 'from'     => env('COMMENTS_FROM'),
                 'fromName' => 'realtroll.de Kommentare',
                 'to'       => env('COMMENTS_NOTIFY_TO'),
-                'subject'  => sprintf('Neuer Kommentar von %s zu %s', $name, $article->title()->value()),
+                'subject'  => sprintf(
+                    '%s von %s zu %s',
+                    $parent === null ? 'Neuer Kommentar' : 'Neue Antwort',
+                    $name,
+                    $article->title()->value()
+                ),
                 'data'     => [
                     'article'       => $article,
                     'name'          => $name,
