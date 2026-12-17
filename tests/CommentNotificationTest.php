@@ -29,11 +29,13 @@ final class MailSpy
 #[PreserveGlobalState(false)]
 final class CommentNotificationTest extends KirbyTestCase
 {
-    /** Longer than any excerpt, with its last words in a paragraph of their own. */
-    private const LONG_TEXT = "Drei Dinge, die mir **besonders** gefallen haben & ein < Zeichen.\n\n"
+    private const LONG_TEXT = "Drei Dinge, die mir **besonders** gefallen haben & ein <Zeichen>.\n\n"
         . "- Das Rätsel im Maschinenraum, an dem ich erst geflucht und dann gegrinst habe.\n"
         . "- Die Nachbarn, die alle einen Knall haben, und zwar jeder einen anderen als der nächste.\n"
-        . "- Die Kaffeemaschine, die man dreimal ansprechen kann, und zwar mit Folgen.\n\n"
+        . "- Die Kaffeemaschine, die man dreimal ansprechen kann, und zwar mit Folgen.\n"
+        . "- Die Schiebeaufgaben, um etwas zusammenzubauen, bei denen ich die Zeit vergessen habe.\n"
+        . "- Die Musik im Treppenhaus, die mir seit drei Tagen nicht mehr aus dem Kopf geht.\n"
+        . "- Das Ende der Demo, nach dem ich sofort wissen wollte, wie es weitergeht.\n\n"
         . 'Pixelhut ab!';
 
     private App $app;
@@ -147,41 +149,45 @@ final class CommentNotificationTest extends KirbyTestCase
     }
 
     #[Test]
-    public function renders_a_plain_text_alternative_part(): void
-    {
-        CommentNotification::send($this->comment('comment-top'));
-
-        $text = MailSpy::$props['body']['text'];
-
-        $this->assertStringContainsString('Der erste Kommentar zum Artikel.', $text);
-        $this->assertStringContainsString('Im Panel moderieren:', $text);
-    }
-
-    #[Test]
-    public function sends_a_long_comment_in_full_in_both_parts(): void
+    public function sends_a_long_comment_in_full_in_the_html_part(): void
     {
         CommentNotification::send($this->comment('comment-long'));
 
         $this->assertStringContainsString('<p>Pixelhut ab!</p>', MailSpy::$props['body']['html']);
-        $this->assertStringContainsString('Pixelhut ab!', MailSpy::$props['body']['text']);
     }
 
     #[Test]
-    public function sends_a_long_parent_in_full_in_both_parts(): void
+    public function shortens_a_long_parent_to_plain_text_in_both_parts(): void
     {
         CommentNotification::send($this->comment('comment-reply-to-long'));
 
-        $this->assertStringContainsString('<p>Pixelhut ab!</p>', MailSpy::$props['body']['html']);
-        $this->assertStringContainsString('Pixelhut ab!', MailSpy::$props['body']['text']);
+        ['html' => $html, 'text' => $text] = MailSpy::$props['body'];
+
+        $this->assertStringContainsString('Drei Dinge, die mir besonders gefallen haben &amp; ein &lt;Zeichen&gt;. Das', $html);
+        $this->assertStringContainsString('Drei Dinge, die mir besonders gefallen haben & ein <Zeichen>. Das', $text);
+        $this->assertStringNotContainsString('Pixelhut ab!', $html);
+        $this->assertStringNotContainsString('Pixelhut ab!', $text);
     }
 
     #[Test]
-    public function renders_markdown_in_the_html_part_and_keeps_it_raw_in_the_text_part(): void
+    public function puts_the_parent_before_the_reply_and_the_links_after_it_in_both_parts(): void
+    {
+        CommentNotification::send($this->comment('comment-reply'));
+
+        foreach (MailSpy::$props['body'] as $body) {
+            $this->assertMatchesRegularExpression(
+                '/Der erste Kommentar.*Meine Antwort darauf.*Im Artikel ansehen.*Im Panel moderieren/s',
+                $body
+            );
+        }
+    }
+
+    #[Test]
+    public function quotes_every_line_of_the_comment_in_the_text_part(): void
     {
         CommentNotification::send($this->comment('comment-long'));
 
-        $this->assertStringContainsString('<strong>besonders</strong>', MailSpy::$props['body']['html']);
-        $this->assertStringContainsString('**besonders**', MailSpy::$props['body']['text']);
+        $this->assertStringContainsString("weitergeht.\n> \n> Pixelhut ab!", MailSpy::$props['body']['text']);
     }
 
     #[Test]
@@ -190,17 +196,20 @@ final class CommentNotificationTest extends KirbyTestCase
         CommentNotification::send($this->comment('comment-long'));
 
         $this->assertStringContainsString(
-            'data-skip-in-text="true">Drei Dinge, die mir besonders gefallen haben &amp; ein &lt; Zeichen.',
-            MailSpy::$props['body']['html']
+            '>Drei Dinge, die mir besonders gefallen haben &amp; ein &lt;Zeichen&gt;.',
+            strstr(MailSpy::$props['body']['html'], 'hat kommentiert', true)
         );
     }
 
     #[Test]
-    public function strips_script_tags_from_the_comment_in_the_html_body(): void
+    public function escapes_script_tags_in_the_comment_in_the_html_body(): void
     {
         CommentNotification::send($this->comment('comment-script'));
 
-        $this->assertStringNotContainsString('<script', MailSpy::$props['body']['html']);
+        $this->assertStringContainsString(
+            '<p>Hallo &lt;script&gt;alert(1)&lt;/script&gt;</p>',
+            MailSpy::$props['body']['html']
+        );
     }
 
     #[Test]
@@ -215,15 +224,14 @@ final class CommentNotificationTest extends KirbyTestCase
     }
 
     #[Test]
-    public function includes_the_comment_the_moderation_label_and_the_view_link(): void
+    public function links_to_the_comment_through_the_panel_login(): void
     {
         CommentNotification::send($this->comment('comment-top'));
 
-        $html = MailSpy::$props['body']['html'];
-
-        $this->assertStringContainsString('Der erste Kommentar zum Artikel.', $html);
-        $this->assertStringContainsString('Im Panel moderieren', $html);
-        $this->assertStringContainsString('/panel/kommentar/article-a/comment-top', $html);
+        $this->assertStringContainsString(
+            '/panel/kommentar/article-a/comment-top',
+            MailSpy::$props['body']['html']
+        );
     }
 
     #[Test]
@@ -231,11 +239,10 @@ final class CommentNotificationTest extends KirbyTestCase
     {
         CommentNotification::send($this->comment('comment-reply'));
 
-        $html = MailSpy::$props['body']['html'];
-
-        $this->assertStringContainsString('hat geantwortet', $html);
-        $this->assertStringContainsString('Anna schrieb zuvor:', $html);
-        $this->assertStringContainsString('Der erste Kommentar', $html);
+        $this->assertStringContainsString(
+            'Ursprünglicher Kommentar von Anna:',
+            MailSpy::$props['body']['html']
+        );
     }
 
     #[Test]
@@ -259,7 +266,7 @@ final class CommentNotificationTest extends KirbyTestCase
         $html = MailSpy::$props['body']['html'];
 
         $this->assertStringContainsString('hat kommentiert', $html);
-        $this->assertStringNotContainsString('schrieb zuvor:', $html);
+        $this->assertStringNotContainsString('Ursprünglicher Kommentar', $html);
     }
 
     #[Test]

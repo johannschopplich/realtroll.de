@@ -7,12 +7,7 @@ import { createContext, useContext } from 'react'
  */
 export const PrecompileContext = createContext(false)
 
-/**
- * Precompile: emits a `{#name}…{:name}…{/name}` block the precompile rewrites
- * into a PHP conditional. Dev preview: renders the children when `value` is
- * truthy and `otherwise` when not, so the block mirrors its send-time behavior
- * instead of leaking the raw markers.
- */
+/** Emits markers that the precompile script rewrites into a PHP conditional. */
 export function If({
   name,
   value,
@@ -29,8 +24,12 @@ export function If({
       <>
         {`{#${name}}`}
         {children}
-        {`{:${name}}`}
-        {otherwise}
+        {otherwise !== null && (
+          <>
+            {`{:${name}}`}
+            {otherwise}
+          </>
+        )}
         {`{/${name}}`}
       </>
     )

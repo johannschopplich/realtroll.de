@@ -1,8 +1,7 @@
 <?php
 /**
- * Plain-text alternative part (Kirby renders both templates multipart). No esc
- * (text/plain); the names arrive already single-lined, the comments as their
- * raw Markdown. Raw URLs stay tappable in every mail client.
+ * Plain-text part, so no `esc()`. The quote marks keep a comment from forging
+ * the links below it.
  *
  * @var \Kirby\Cms\Page $article
  * @var string $name
@@ -10,14 +9,24 @@
  * @var string $moderateUrl
  * @var string $viewUrl
  * @var string|null $parentName
- * @var string $parentText
+ * @var string|null $parentExcerpt
  */
 ?>
 <?= $name ?> hat <?= $parentName === null ? 'kommentiert' : 'geantwortet' ?>
 
 zu „<?= $article->title()->value() ?>“
+<?php if ($parentName !== null): ?>
 
-<?= $text ?>
+
+Ursprünglicher Kommentar von <?= $parentName ?>:
+<?= $parentExcerpt ?>
+
+
+
+Antwort von <?= $name ?>:
+<?php endif ?>
+
+> <?= preg_replace('/\R/u', "\n> ", $text) ?>
 
 
 Im Artikel ansehen:
@@ -26,10 +35,3 @@ Im Artikel ansehen:
 
 Im Panel moderieren:
 <?= $moderateUrl ?>
-<?php if ($parentName !== null): ?>
-
-
-<?= $parentName ?> schrieb zuvor:
-
-<?= $parentText ?>
-<?php endif ?>

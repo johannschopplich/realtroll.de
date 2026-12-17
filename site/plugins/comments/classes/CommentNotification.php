@@ -4,11 +4,11 @@ declare(strict_types = 1);
 
 namespace RealTroll\Comments;
 
+use JohannSchopplich\Helpers\Util;
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
+use Kirby\Content\Field;
 use Kirby\Filesystem\F;
-use Kirby\Toolkit\Html;
-use Kirby\Toolkit\Str;
 use Throwable;
 
 /**
@@ -17,6 +17,7 @@ use Throwable;
 final class CommentNotification
 {
     private const PREVIEW_CHARS = 200;
+    private const PARENT_EXCERPT_CHARS = 300;
 
     public static function send(Page $comment): void
     {
@@ -37,7 +38,6 @@ final class CommentNotification
             $html = CommentRenderer::render($text);
 
             $parent = (new CommentThread($article->comments()))->parentOf($comment);
-            $parentText = (string)$parent?->text()->value();
 
             $moderateUrl = $comment->panel()->url();
             $viewUrl     = $kirby->url('panel') . '/kommentar/' . $article->uuid()->id() . '/' . $comment->slug();
@@ -49,23 +49,28 @@ final class CommentNotification
                 'to'       => env('COMMENTS_NOTIFY_TO'),
                 'subject'  => sprintf('Neuer Kommentar von %s zu %s', $name, $article->title()->value()),
                 'data'     => [
-                    'article'     => $article,
-                    'name'        => $name,
-                    'preview'     => Str::excerpt(Html::decode($html), self::PREVIEW_CHARS, strip: false),
-                    'text'        => $text,
-                    'html'        => $html,
-                    'moderateUrl' => $moderateUrl,
-                    'viewUrl'     => $viewUrl,
-                    // Null for a top-level comment, and for a reply whose parent
-                    // was hidden or deleted before the mail sends.
-                    'parentName'  => $parent === null ? null : self::singleLine($parent->displayName()),
-                    'parentText'  => $parentText,
-                    'parentHtml'  => CommentRenderer::render($parentText),
+                    'article'       => $article,
+                    'name'          => $name,
+                    'preview'       => self::excerpt($html, self::PREVIEW_CHARS),
+                    'text'          => $text,
+                    'commentHtml'   => $html,
+                    'moderateUrl'   => $moderateUrl,
+                    'viewUrl'       => $viewUrl,
+                    'parentName'    => $parent === null ? null : self::singleLine($parent->displayName()),
+                    'parentExcerpt' => $parent === null ? null : self::excerpt(
+                        CommentRenderer::render((string)$parent->text()->value()),
+                        self::PARENT_EXCERPT_CHARS
+                    ),
                 ],
             ]);
         } catch (Throwable $exception) {
             self::log($kirby, $exception);
         }
+    }
+
+    private static function excerpt(string $html, int $chars): string
+    {
+        return Util::excerpt(new Field(null, 'text', $html), $chars);
     }
 
     private static function singleLine(string $value): string

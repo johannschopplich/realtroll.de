@@ -11,8 +11,8 @@ import { PrecompileContext } from '../templates/components/If'
 
 // Renders the template once with `{token}` placeholder props (React would
 // entity-escape literal PHP tags), then rewrites the tokens to PHP – a
-// visitor-controlled value can never re-enter substitution. Every value goes
-// through esc() except the comment bodies, which `CommentRenderer` sanitized.
+// visitor-controlled value can never re-enter substitution. Only the comment
+// body skips `esc()`: `CommentRenderer` sanitized it.
 
 const placeholderProps = Object.fromEntries(
   CommentNotificationEmailProps.map((propName) => [propName, `{${propName}}`]),
@@ -39,8 +39,8 @@ const replacements: [string, string][] = [
   ['{moderateUrl}', '<?= esc($moderateUrl) ?>'],
   ['{viewUrl}', '<?= esc($viewUrl) ?>'],
   ['{parentName}', '<?= esc($parentName) ?>'],
-  ['{html}', '<?= $html ?>'],
-  ['{parentHtml}', '<?= $parentHtml ?>'],
+  ['{commentHtml}', '<?= $commentHtml ?>'],
+  ['{parentExcerpt}', '<?= esc($parentExcerpt) ?>'],
 ]
 
 for (const [token, php] of replacements) {
@@ -61,11 +61,11 @@ const header = `
  * @var \\Kirby\\Cms\\Page $article
  * @var string $name
  * @var string $preview
- * @var string $html
+ * @var string $commentHtml
  * @var string $moderateUrl
  * @var string $viewUrl
  * @var string|null $parentName
- * @var string $parentHtml
+ * @var string|null $parentExcerpt
  */
 ?>
 `.trimStart()
