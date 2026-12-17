@@ -6,11 +6,9 @@ use RealTroll\Comments\CommentPage;
 
 class ArticlePage extends Page
 {
-    private Pages|null $comments = null;
-
     public function comments(): Pages
     {
-        return $this->comments ??= $this->children()->template('comment')->unlisted();
+        return $this->children()->template('comment')->unlisted();
     }
 
     public function comment(string $slug): CommentPage|null

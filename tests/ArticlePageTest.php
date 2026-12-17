@@ -57,6 +57,21 @@ final class ArticlePageTest extends KirbyTestCase
     }
 
     #[Test]
+    public function comments_includes_a_comment_stored_after_an_earlier_call(): void
+    {
+        $article = $this->article();
+        $article->comments();
+
+        $this->app->impersonate('kirby', fn () => $article->createChild([
+            'slug'     => 'comment-created',
+            'template' => 'comment',
+            'content'  => ['name' => 'Kai', 'text' => 'Erster', 'date' => date('c')],
+        ])->changeStatus('unlisted'));
+
+        $this->assertTrue($article->comments()->has('blog/artikel-a/comment-created'));
+    }
+
+    #[Test]
     public function comment_finds_a_comment_by_its_slug(): void
     {
         $this->assertSame('blog/artikel-a/comment-own', $this->article()->comment('comment-own')?->id());
