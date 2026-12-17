@@ -46,6 +46,7 @@ const css = `
 @media (max-width: 600px) {
   .frame { padding: 16px 8px !important; }
   .panel { padding: 40px 16px !important; }
+  .quote { padding: 16px 16px 16px 15px !important; }
   .box { padding: 16px !important; }
 }
 `
@@ -140,31 +141,29 @@ export function CommentNotificationEmail({
                     zu „{articleTitle}“
                   </Text>
 
-                  {/* The thread opener, not necessarily the comment being answered. */}
+                  {/* The thread opener, not necessarily the comment being answered. The
+                      top border of the box below closes it. */}
                   <If name="parentName" value={parentName}>
-                    <Text
-                      style={{
-                        margin: '0 0 4px',
-                        fontSize: '14px',
-                        fontWeight: 600,
-                        lineHeight: '1.5',
-                        wordBreak: 'break-word',
-                      }}
-                    >
-                      Ursprünglicher Kommentar von {parentName}:
-                    </Text>
-                    <Text
-                      style={{
-                        margin: '0 0 24px',
-                        fontSize: '14px',
-                        lineHeight: '1.5',
-                        wordBreak: 'break-word',
-                      }}
-                    >
-                      {parentExcerpt}
-                    </Text>
+                    <Row>
+                      <Column
+                        className="quote"
+                        style={{
+                          padding: '16px 24px 16px 23px',
+                          backgroundColor: color.background,
+                          border: `1px solid ${color.border}`,
+                          borderBottom: 0,
+                          borderLeft: `2px solid ${color.primary}`,
+                          fontSize: '14px',
+                          lineHeight: '1.5',
+                          wordBreak: 'break-word',
+                        }}
+                      >
+                        <strong style={{ fontWeight: 600 }}>{parentName}</strong>
+                        <br />
+                        {parentExcerpt}
+                      </Column>
+                    </Row>
                   </If>
-
                   <Row>
                     <Column
                       className="box"

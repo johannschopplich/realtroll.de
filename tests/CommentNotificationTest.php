@@ -176,7 +176,7 @@ final class CommentNotificationTest extends KirbyTestCase
 
         foreach (MailSpy::$props['body'] as $body) {
             $this->assertMatchesRegularExpression(
-                '/Der erste Kommentar.*Meine Antwort darauf.*Im Artikel ansehen.*Im Panel moderieren/s',
+                '/Anna.*Der erste Kommentar.*Meine Antwort darauf.*Im Artikel ansehen.*Im Panel moderieren/s',
                 $body
             );
         }
@@ -235,17 +235,6 @@ final class CommentNotificationTest extends KirbyTestCase
     }
 
     #[Test]
-    public function quotes_the_parent_of_a_reply(): void
-    {
-        CommentNotification::send($this->comment('comment-reply'));
-
-        $this->assertStringContainsString(
-            'Ursprünglicher Kommentar von Anna:',
-            MailSpy::$props['body']['html']
-        );
-    }
-
-    #[Test]
     public function names_a_developer_parent_by_its_live_account_name(): void
     {
         // The site renders the parent through `CommentPage::displayName()`, which
@@ -266,7 +255,7 @@ final class CommentNotificationTest extends KirbyTestCase
         $html = MailSpy::$props['body']['html'];
 
         $this->assertStringContainsString('hat kommentiert', $html);
-        $this->assertStringNotContainsString('Ursprünglicher Kommentar', $html);
+        $this->assertStringContainsString('zu „Artikel A“Der erste Kommentar zum Artikel.', strip_tags($html));
     }
 
     #[Test]

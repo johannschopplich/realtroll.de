@@ -18,12 +18,13 @@ zu „<?= $article->title()->value() ?>“
 <?php if ($parentName !== null): ?>
 
 
-Ursprünglicher Kommentar von <?= $parentName ?>:
-<?= $parentExcerpt ?>
+<?= $parentName ?>:
+
+> <?= $parentExcerpt ?>
 
 
 
-Antwort von <?= $name ?>:
+<?= $name ?>:
 <?php endif ?>
 
 > <?= preg_replace('/\R/u', "\n> ", $text) ?>
