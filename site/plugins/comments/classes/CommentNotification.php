@@ -7,6 +7,7 @@ namespace RealTroll\Comments;
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
 use Kirby\Filesystem\F;
+use Kirby\Toolkit\Html;
 use Kirby\Toolkit\Str;
 use Throwable;
 
@@ -16,7 +17,6 @@ use Throwable;
 final class CommentNotification
 {
     private const PREVIEW_CHARS = 200;
-    private const PARENT_EXCERPT_CHARS = 120;
 
     public static function send(Page $comment): void
     {
@@ -32,13 +32,15 @@ final class CommentNotification
 
             // Collapsed to one line so the subject header can never carry an
             // injected newline.
-            $name    = self::singleLine((string)$comment->name()->value());
-            $preview = Str::excerpt((string)$comment->text()->value(), self::PREVIEW_CHARS);
+            $name = self::singleLine((string)$comment->name()->value());
+            $text = (string)$comment->text()->value();
+            $html = CommentRenderer::render($text);
+
+            $parent = (new CommentThread($article->comments()))->parentOf($comment);
+            $parentText = (string)$parent?->text()->value();
 
             $moderateUrl = $comment->panel()->url();
             $viewUrl     = $kirby->url('panel') . '/kommentar/' . $article->uuid()->id() . '/' . $comment->slug();
-
-            [$parentName, $parentExcerpt] = self::resolveParent($comment);
 
             $kirby->email([
                 'template' => 'comment-notification',
@@ -47,42 +49,23 @@ final class CommentNotification
                 'to'       => env('COMMENTS_NOTIFY_TO'),
                 'subject'  => sprintf('Neuer Kommentar von %s zu %s', $name, $article->title()->value()),
                 'data'     => [
-                    'comment'       => $comment,
-                    'article'       => $article,
-                    'name'          => $name,
-                    'preview'       => $preview,
-                    'moderateUrl'   => $moderateUrl,
-                    'viewUrl'       => $viewUrl,
-                    'parentName'    => $parentName,
-                    'parentExcerpt' => $parentExcerpt,
+                    'article'     => $article,
+                    'name'        => $name,
+                    'preview'     => Str::excerpt(Html::decode($html), self::PREVIEW_CHARS, strip: false),
+                    'text'        => $text,
+                    'html'        => $html,
+                    'moderateUrl' => $moderateUrl,
+                    'viewUrl'     => $viewUrl,
+                    // Null for a top-level comment, and for a reply whose parent
+                    // was hidden or deleted before the mail sends.
+                    'parentName'  => $parent === null ? null : self::singleLine($parent->displayName()),
+                    'parentText'  => $parentText,
+                    'parentHtml'  => CommentRenderer::render($parentText),
                 ],
             ]);
         } catch (Throwable $exception) {
             self::log($kirby, $exception);
         }
-    }
-
-    /**
-     * Resolves the reply parent's display name and excerpt, so a reply is
-     * judgeable without opening the thread.
-     *
-     * A parent that can't be placed – hidden or deleted before the mail sends –
-     * degrades to a top-level notification.
-     *
-     * @return array{0: string|null, 1: string|null}
-     */
-    private static function resolveParent(Page $comment): array
-    {
-        $parent = (new CommentThread($comment->parent()->comments()))->parentOf($comment);
-
-        if ($parent === null) {
-            return [null, null];
-        }
-
-        return [
-            self::singleLine($parent->displayName()),
-            Str::excerpt((string)$parent->text()->value(), self::PARENT_EXCERPT_CHARS),
-        ];
     }
 
     private static function singleLine(string $value): string

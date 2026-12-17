@@ -8,17 +8,20 @@ import { createContext, useContext } from 'react'
 export const PrecompileContext = createContext(false)
 
 /**
- * Precompile: emits a `{#name}…{/name}` block the precompile rewrites into a PHP
- * conditional. Dev preview: renders the children only when `value` is truthy, so
- * the block mirrors its send-time behavior instead of leaking the raw markers.
+ * Precompile: emits a `{#name}…{:name}…{/name}` block the precompile rewrites
+ * into a PHP conditional. Dev preview: renders the children when `value` is
+ * truthy and `otherwise` when not, so the block mirrors its send-time behavior
+ * instead of leaking the raw markers.
  */
 export function If({
   name,
   value,
+  otherwise = null,
   children,
 }: {
   name: string
   value: unknown
+  otherwise?: React.ReactNode
   children: React.ReactNode
 }) {
   if (useContext(PrecompileContext)) {
@@ -26,10 +29,12 @@ export function If({
       <>
         {`{#${name}}`}
         {children}
+        {`{:${name}}`}
+        {otherwise}
         {`{/${name}}`}
       </>
     )
   }
 
-  return value ? <>{children}</> : null
+  return <>{value ? children : otherwise}</>
 }

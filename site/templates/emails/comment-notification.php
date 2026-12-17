@@ -1,35 +1,23 @@
 <?php
 /**
  * Plain-text alternative part (Kirby renders both templates multipart). No esc
- * (text/plain), but name/preview/parent excerpt arrive already single-lined.
- * Raw URLs stay tappable in every mail client.
+ * (text/plain); the names arrive already single-lined, the comments as their
+ * raw Markdown. Raw URLs stay tappable in every mail client.
  *
- * @var \Kirby\Cms\Page $comment
  * @var \Kirby\Cms\Page $article
  * @var string $name
- * @var string $preview
+ * @var string $text
  * @var string $moderateUrl
  * @var string $viewUrl
  * @var string|null $parentName
- * @var string|null $parentExcerpt
+ * @var string $parentText
  */
 ?>
-Neuer Kommentar auf realtroll.de
+<?= $name ?> hat <?= $parentName === null ? 'kommentiert' : 'geantwortet' ?>
 
-Name: <?= $name ?>
+zu „<?= $article->title()->value() ?>“
 
-Artikel: <?= $article->title()->value() ?>
-
-Zeit: <?= (string)($comment->date()->toDate('d.m.Y H:i') ?? '') ?> Uhr
-<?php if ($parentName !== null): ?>
-
-Antwort auf: <?= $parentName ?>
-
-<?= $parentExcerpt ?>
-<?php endif ?>
-
-Kommentar:
-<?= $preview ?>
+<?= $text ?>
 
 
 Im Artikel ansehen:
@@ -38,3 +26,10 @@ Im Artikel ansehen:
 
 Im Panel moderieren:
 <?= $moderateUrl ?>
+<?php if ($parentName !== null): ?>
+
+
+<?= $parentName ?> schrieb zuvor:
+
+<?= $parentText ?>
+<?php endif ?>
