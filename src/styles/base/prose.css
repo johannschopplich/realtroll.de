@@ -42,6 +42,11 @@
       padding-inline-start: 1em;
     }
 
+    /* A quote sets its own line height. */
+    & :where(blockquote > p):not(:where(.not-prose, .not-prose *)) {
+      line-height: inherit;
+    }
+
     /* 16 (base) > 18 (h4) > 22 (h3) > 28 (h2) > 36 (h1) */
     & :where(h1):not(:where(.not-prose, .not-prose *)) {
       font-size: 2.25em;
