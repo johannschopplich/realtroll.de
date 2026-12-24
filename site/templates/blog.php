@@ -101,7 +101,7 @@ snippet('layouts/default', [
                 link-default [--un-decoration-color:transparent]
                 group-hover:decoration-current group-focus-visible:decoration-current
               "
-            >Weiterlesen</span>
+            >Weiterlesen<span class="sr-only">: <?= $article->title()->escape() ?></span></span>
             <span
               class="
                 i-dinkie-icons-right-then-curving-down-arrow
