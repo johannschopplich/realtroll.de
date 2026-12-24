@@ -29,12 +29,8 @@ $bottomEdge ??= 'divider';
   <link rel="alternate" type="application/rss+xml" title="Trollspiele aus dem RPG Maker" href="<?= url('feeds/rss') ?>">
   <link rel="alternate" type="application/json" title="Trollspiele aus dem RPG Maker" href="<?= url('feeds/json') ?>">
 
-  <?php if (vite()->isDev()): ?>
-    <?= css('assets/dev/index.css?v=' . time(), ['id' => 'vite-dev-css']) ?>
-  <?php endif ?>
-
+  <?= vite()->css('styles/main.css') ?>
   <?= vite()->js('main.ts') ?>
-  <?= vite()->css('main.ts') ?>
 
   <?= css([
     'assets/fonts/PPMondwest.css',

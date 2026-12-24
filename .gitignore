@@ -31,7 +31,6 @@ site/plugins/*
 !site/plugins/realtroll
 
 # Build assets
-public/assets/dev
 public/dist
 src/styles/uno.css
 
