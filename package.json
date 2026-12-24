@@ -18,7 +18,6 @@
     "@iconify-json/dinkie-icons": "^1.2.0",
     "@types/node": "^26.6.12",
     "@unocss/cli": "^66.14.0",
-    "@unocss/core": "^66.14.0",
     "@unocss/preset-icons": "^66.14.0",
     "@unocss/preset-wind4": "^66.14.0",
     "eslint": "^10.17.0",

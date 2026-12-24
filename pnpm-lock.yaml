@@ -200,9 +200,6 @@ importers:
       '@unocss/cli':
         specifier: ^66.14.0
         version: 66.14.0
-      '@unocss/core':
-        specifier: ^66.14.0
-        version: 66.14.0
       '@unocss/preset-icons':
         specifier: ^66.14.0
         version: 66.14.0
