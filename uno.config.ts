@@ -269,7 +269,7 @@ export default defineConfig<Theme>({
 function tailwindPaletteTokens(theme: Theme) {
   return TAILWIND_PALETTES.flatMap((name) => {
     const palette = theme.colors?.[name]
-    if (typeof palette !== 'object') throw new Error(`Unknown Tailwind palette: ${name}`)
+    if (typeof palette !== 'object') throw new TypeError(`Unknown Tailwind palette: ${name}`)
 
     return Object.entries(palette)
       .filter(([shade]) => /^\d+$/.test(shade))
