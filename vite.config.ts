@@ -1,6 +1,4 @@
-import type { Plugin as PostCSSPlugin } from 'postcss'
-import postcssCustomMedia from 'postcss-custom-media'
-import postcssNesting from 'postcss-nesting'
+import type { Plugin } from 'vite'
 import { defineConfig } from 'vite'
 import FullReload from 'vite-plugin-full-reload'
 import { breakpoints } from './src/breakpoints.ts'
@@ -19,12 +17,13 @@ export default defineConfig(({ command }) => ({
   },
 
   css: {
-    postcss: {
-      plugins: [prependCustomMedia(), postcssCustomMedia(), postcssNesting()],
+    transformer: 'lightningcss',
+    lightningcss: {
+      drafts: { customMedia: true },
     },
   },
 
-  plugins: [FullReload('site/{snippets,templates}/**/*')],
+  plugins: [appendCustomMedia(), FullReload('site/{snippets,templates}/**/*')],
 
   server: {
     strictPort: true,
@@ -33,10 +32,10 @@ export default defineConfig(({ command }) => ({
 }))
 
 /**
- * Prepends the breakpoint custom media from `src/breakpoints.ts` to every
- * stylesheet, so CSS and UnoCSS read the same px widths.
+ * Appends the breakpoint custom media to a stylesheet entry, which covers the
+ * files it imports, so CSS and UnoCSS read the same px widths.
  */
-function prependCustomMedia(): PostCSSPlugin {
+function appendCustomMedia(): Plugin {
   const rules = Object.entries(breakpoints).flatMap(([name, width]) => [
     `@custom-media --${name} (min-width: ${width}px);`,
     // 0.1px under the min-width, like UnoCSS's `max-*` variants.
@@ -44,9 +43,13 @@ function prependCustomMedia(): PostCSSPlugin {
   ])
 
   return {
-    postcssPlugin: 'postcss-prepend-custom-media',
-    Once(root) {
-      root.prepend(rules.join('\n'))
+    name: 'append-custom-media',
+    enforce: 'pre',
+    transform: {
+      // A `?raw` or `?url` import arrives as JavaScript.
+      filter: { id: { include: /\.css(?:\?|$)/, exclude: /[?&](?:raw|url)(?:&|$)/ } },
+      // Appended, since only `@charset` and `@layer` may precede an `@import`.
+      handler: (code) => `${code}\n${rules.join('\n')}`,
     },
   }
 }
