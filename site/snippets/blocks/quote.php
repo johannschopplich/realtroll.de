@@ -18,7 +18,7 @@ $citation = $block->citation();
 
   <div>
     <blockquote class="font-heading text-lg leading-heading text-balance text-primary-800 md:text-xl">
-      <?= $text->permalinksToUrls() ?>
+      <p><?= $text->permalinksToUrls() ?></p>
     </blockquote>
     <?php if ($citation->isNotEmpty()): ?>
       <figcaption class="mt-1 text-sm font-medium text-contrast-medium"><?= $citation->permalinksToUrls() ?></figcaption>
