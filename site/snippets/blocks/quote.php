@@ -17,7 +17,7 @@ $citation = $block->citation();
   <?php snippet('components/diamond-divider') ?>
 
   <div>
-    <blockquote class="font-heading text-lg leading-heading text-primary-800 hyphenate md:text-xl">
+    <blockquote class="font-heading text-lg leading-heading text-balance text-primary-800 md:text-xl">
       <?= $text->permalinksToUrls() ?>
     </blockquote>
     <?php if ($citation->isNotEmpty()): ?>
