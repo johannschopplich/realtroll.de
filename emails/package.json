@@ -7,8 +7,6 @@
     "precompile": "tsx --tsconfig ./tsconfig.json scripts/precompile.tsx"
   },
   "devDependencies": {
-    "@react-email/components": "^1.0.11",
-    "@react-email/render": "^2.3.2",
     "@react-email/ui": "^6.11.21",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

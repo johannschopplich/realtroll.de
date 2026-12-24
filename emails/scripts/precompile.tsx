@@ -1,8 +1,8 @@
 import * as fsp from 'node:fs/promises'
 import * as path from 'node:path'
 import { cwd } from 'node:process'
-import { render } from '@react-email/components'
 import * as React from 'react'
+import { render } from 'react-email'
 import {
   CommentNotificationEmail,
   CommentNotificationEmailProps,

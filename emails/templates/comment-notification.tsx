@@ -11,7 +11,7 @@ import {
   Preview,
   Row,
   Text,
-} from '@react-email/components'
+} from 'react-email'
 import { If } from './components/If'
 
 const logoUrl = 'https://realtroll.de/assets/img/icons/favicon-48.png'
@@ -81,7 +81,7 @@ export function CommentNotificationEmail({
       </Head>
       {/* Preheader: the inbox line previews the actual comment, not the subject. */}
       <Preview>{preview}</Preview>
-      <Body style={{ margin: 0, backgroundColor: color.surface }}>
+      <Body lang="de" style={{ margin: 0, backgroundColor: color.surface }}>
         <Container style={{ maxWidth: '640px', margin: '0 auto', fontFamily, color: color.text }}>
           <Row>
             <Column className="frame" style={{ padding: '16px 24px' }}>

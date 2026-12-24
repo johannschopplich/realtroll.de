@@ -197,7 +197,7 @@ final class CommentNotificationTest extends KirbyTestCase
 
         $this->assertStringContainsString(
             '>Drei Dinge, die mir besonders gefallen haben &amp; ein &lt;Zeichen&gt;.',
-            strstr(MailSpy::$props['body']['html'], 'hat kommentiert', true)
+            strstr(strstr(MailSpy::$props['body']['html'], '<body'), 'hat kommentiert', true)
         );
     }
 
