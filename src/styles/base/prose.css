@@ -5,7 +5,8 @@
       monospace;
     --un-prose-code-font-size: 0.875em;
 
-    & > :where(*:not(:last-child)):not(:where(.not-prose, .not-prose *)) {
+    /* A `.not-prose` element keeps its spacing in the flow; only its contents opt out. */
+    & > :where(*:not(:last-child)):not(:where(.not-prose *)) {
       margin-bottom: calc(1 * var(--un-prose-space-y, 1rem));
     }
 
@@ -42,7 +43,6 @@
       padding-inline-start: 1em;
     }
 
-    /* A quote sets its own line height. */
     & :where(blockquote > p):not(:where(.not-prose, .not-prose *)) {
       line-height: inherit;
     }
@@ -95,13 +95,14 @@
       font-family: var(--un-prose-font-mono);
     }
 
-    & :where(pre code):not(:where(.not-prose, .not-prose *)) {
-      font-family: inherit;
-    }
-
     & :where(pre, code):not(:where(.not-prose, .not-prose *)) {
       white-space: pre;
       hyphens: none;
+    }
+
+    /* Resets target `code` directly, so `pre` cannot pass its family down. */
+    & :where(pre code):not(:where(.not-prose, .not-prose *)) {
+      font-family: inherit;
     }
 
     &
