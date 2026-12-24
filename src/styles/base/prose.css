@@ -36,7 +36,11 @@
       line-height: var(--un-prose-line-height, 1.5);
     }
 
-    & :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    /* A quote is a bare `blockquote`, or the `figure` that holds one. */
+    &
+      :where(blockquote:not(figure > *), figure:has(> blockquote)):not(
+        :where(.not-prose, .not-prose *)
+      ) {
       font-style: italic;
       border-inline-start-width: 0.25rem;
       border-inline-start-color: var(--un-prose-borders, currentcolor);
@@ -68,7 +72,7 @@
       display: block;
     }
 
-    & :where(figcaption):not(:where(.not-prose, .not-prose *)) {
+    & :where(figcaption:not(blockquote + *)):not(:where(.not-prose, .not-prose *)) {
       color: var(--un-prose-captions);
       font-size: 0.875em;
       line-height: 1.25;
