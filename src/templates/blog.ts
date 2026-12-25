@@ -2,7 +2,7 @@
 const OVERFLOW_BUFFER = 24
 
 export default function () {
-  const entries = document.querySelectorAll<HTMLElement>('[data-clampable]')
+  const entries = document.querySelectorAll<HTMLElement>('[data-clamp]')
   if (entries.length === 0) return
 
   const controls = [...entries].flatMap((body) => {
@@ -14,9 +14,18 @@ export default function () {
 
   for (const { body, toggle } of controls) {
     // One-way reveal: lift the clamp for good and retire the button.
-    toggle.addEventListener('click', () => {
-      body.removeAttribute('data-overflowing')
+    const reveal = () => {
+      body.dataset.clamp = 'none'
       toggle.remove()
+    }
+
+    // A link in the clipped part would otherwise take focus out of sight.
+    body.addEventListener('focusin', reveal, { once: true })
+    toggle.addEventListener('click', () => {
+      reveal()
+      // The removed button would drop focus to the top of the page.
+      body.tabIndex = -1
+      body.focus({ preventScroll: true })
     })
   }
 
@@ -29,7 +38,7 @@ export default function () {
       const clampPx =
         Number.parseFloat(getComputedStyle(body).getPropertyValue('--blog-clamp')) * rootPx
       const overflowing = Number.isFinite(clampPx) && body.scrollHeight > clampPx + OVERFLOW_BUFFER
-      body.toggleAttribute('data-overflowing', overflowing)
+      body.dataset.clamp = overflowing ? 'overflowing' : 'none'
       toggle.hidden = !overflowing
     }
   }

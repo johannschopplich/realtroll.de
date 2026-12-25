@@ -82,11 +82,11 @@ snippet('layouts/default', [
             class="
               prose text-sm
               max-md:[--blog-clamp:18rem]
-              max-md:data-[overflowing]:max-h-[var(--blog-clamp)]
-              max-md:data-[overflowing]:overflow-clip
-              max-md:data-[overflowing]:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]
+              max-md:[@media(scripting:enabled)]:not-data-[clamp=none]:max-h-[var(--blog-clamp)]
+              max-md:[@media(scripting:enabled)]:not-data-[clamp=none]:overflow-clip
+              max-md:data-[clamp=overflowing]:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]
             "
-            data-clampable
+            data-clamp
           >
             <?= $article->text()->toBlocks() ?>
           </div>
