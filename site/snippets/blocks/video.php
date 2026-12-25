@@ -23,7 +23,7 @@ if (!$id) return;
 
 /** @var \Kirby\Cms\File */
 $image = $block->thumbnail()->toFile();
-$bgImage = $image?->thumb([
+$posterUrl = $image?->thumb([
   'width' => 1280,
   'quality' => 70
 ])->url();
@@ -36,7 +36,7 @@ $isFeed = in_array(kirby()->path(), ['feeds/rss', 'feeds/json'], true);
   <?php if ($isFeed): ?>
     <a href="https://www.youtube.com/watch?v=<?= $id ?>">
       <img <?= attr([
-        'src' => $bgImage ?? "https://img.youtube.com/vi/{$id}/hqdefault.jpg",
+        'src' => $posterUrl ?? "https://img.youtube.com/vi/{$id}/hqdefault.jpg",
         'alt' => $block->title()->or('Video abspielen')->value()
       ]) ?>>
     </a>
@@ -45,11 +45,12 @@ $isFeed = in_array(kirby()->path(), ['feeds/rss', 'feeds/json'], true);
       'videoid' => $id,
       'title' => $block->title()->value(),
       'playlabel' => $block->title()->or('Video abspielen')->value(),
-      'style' => implode(';', array_filter([
-        $bgImage ? "background-image: url({$bgImage})" : null,
-        'aspect-ratio: ' . $block->ratio()->or('16/9')->value()
-      ]))
-    ]) ?>></lite-youtube>
+      'style' => 'aspect-ratio: ' . $block->ratio()->or('16/9')->value()
+    ]) ?>>
+      <?php if ($posterUrl): ?>
+        <img src="<?= $posterUrl ?>" loading="lazy" alt="">
+      <?php endif ?>
+    </lite-youtube>
   <?php endif ?>
   <?php if ($block->caption()->isNotEmpty()): ?>
     <figcaption><?= $block->caption()->permalinksToUrls() ?></figcaption>

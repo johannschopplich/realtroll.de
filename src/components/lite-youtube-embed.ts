@@ -39,7 +39,7 @@ export class LiteYouTubeEmbed extends HTMLElement {
 
     this.dataset.title = this.getAttribute('title') || ''
 
-    if (!this.style.backgroundImage) {
+    if (!this.querySelector('img')) {
       this.style.backgroundImage = `url("https://i.ytimg.com/vi/${this.videoId}/hqdefault.jpg")`
       this.upgradePosterImage()
     }
