@@ -1,5 +1,6 @@
 @font-face {
   font-family: "PP Mondwest";
+  font-display: swap;
   src: url("PPMondwest-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;

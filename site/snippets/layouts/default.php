@@ -36,6 +36,9 @@ $bottomEdge ??= 'divider';
     'assets/fonts/PPMondwest.css',
     'assets/fonts/IosevkaSlab.css'
   ]) ?>
+  <link rel="preload" href="/assets/fonts/PPMondwest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/woff2/iosevka-slab-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/woff2/iosevka-slab-extended.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body class="overflow-x-clip min-h-dvh" data-template="<?= $page->intendedTemplate()->name() ?>">
