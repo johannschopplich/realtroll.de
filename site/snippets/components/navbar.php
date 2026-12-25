@@ -19,10 +19,24 @@ if ($onGameTree) {
 $sections = $onGameTree ? $crumbs[0]->children()->listed() : null;
 
 $navItems = [
-  ['label' => 'Spiele', 'url' => $site->homePage()->url(), 'current' => $page->isHomePage() || $games?->isOpen()],
-  ...($blog ? [
-    ['label' => 'Blog', 'url' => $blog->url(), 'current' => $blog->isOpen()],
-  ] : []),
+  [
+    'label' => 'Spiele',
+    'url' => $site->homePage()->url(),
+    'current' => match (true) {
+      $page->isHomePage() => 'page',
+      $games?->isOpen() => 'true',
+      default => null
+    }
+  ],
+  ...($blog ? [[
+    'label' => 'Blog',
+    'url' => $blog->url(),
+    'current' => match (true) {
+      $blog->isActive() => 'page',
+      $blog->isOpen() => 'true',
+      default => null
+    }
+  ]] : [])
 ];
 
 ?>
@@ -71,7 +85,7 @@ $navItems = [
       href="<?= $site->homePage()->url() ?>"
       class="flex items-center gap-2 shrink-0 text-sm font-medium tracking-tight text-primary-700"
       <?php e($page->isHomePage(), 'aria-current="page"') ?>
-      aria-label="Startseite"
+      aria-label="real Troll – Startseite"
     >
       <img class="pixelated" src="/assets/img/icons/favicon.svg" width="24" height="24" alt="">
       <span class="<?php e($onGameTree, 'hidden sm:inline') ?>">real Troll</span>
@@ -133,7 +147,7 @@ $navItems = [
       <a <?= attr([
         'href' => $item['url'],
         'class' => 'link-default underline-offset-4 text-primary-700',
-        'aria-current' => $item['current'] ? 'page' : null
+        'aria-current' => $item['current']
       ]) ?>>
         <?= esc($item['label']) ?>
       </a>

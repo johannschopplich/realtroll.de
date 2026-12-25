@@ -6,7 +6,7 @@ $isPlayable = $game->gameFolder()->isNotEmpty();
 $href = $isPlayable ? '/play/?game=' . $game->gameFolder() : $game->downloadLink();
 $label = $isPlayable ? 'Spielen' : 'Download';
 $icon = $isPlayable ? 'i-dinkie-icons-right-black-triangle-filled' : 'i-dinkie-icons-windows-alt';
-$aria = $game->title()->escape() . ($isPlayable ? ' spielen' : ' herunterladen');
+$aria = $isPlayable ? $game->title()->escape() . ' spielen' : 'Download von ' . $game->title()->escape();
 
 ?>
 <a
