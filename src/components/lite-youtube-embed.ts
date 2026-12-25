@@ -172,7 +172,6 @@ export class LiteYouTubeEmbed extends HTMLElement {
     return iframeEl
   }
 
-  // An image instead of a background, as only an image can wait until the video comes near the viewport.
   addPosterImage() {
     const posterEl = document.createElement('img')
     posterEl.loading = 'lazy'
@@ -188,7 +187,7 @@ export class LiteYouTubeEmbed extends HTMLElement {
     const webpUrl = `https://i.ytimg.com/vi_webp/${this.videoId}/sddefault.webp`
     const probeImg = new Image()
     probeImg.fetchPriority = 'low'
-    // Match amphtml's referrer policy for the thumbnail probe.
+    // Match amphtml's referrer policy.
     // https://github.com/ampproject/amphtml/pull/3940
     probeImg.referrerPolicy = 'origin'
     probeImg.src = webpUrl
