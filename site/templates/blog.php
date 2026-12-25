@@ -84,6 +84,8 @@ snippet('layouts/default', [
               max-md:[--blog-clamp:18rem]
               max-md:[@media(scripting:enabled)]:not-data-[clamp=none]:max-h-[var(--blog-clamp)]
               max-md:[@media(scripting:enabled)]:not-data-[clamp=none]:overflow-clip
+              max-md:data-[clamp=overflowing]:max-h-[var(--blog-clamp)]
+              max-md:data-[clamp=overflowing]:overflow-clip
               max-md:data-[clamp=overflowing]:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]
             "
             data-clamp
