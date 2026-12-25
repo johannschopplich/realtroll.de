@@ -3,12 +3,12 @@
  * Pruned subset: weights 400/500/600/700 × {normal, expanded} × {upright, italic} (16 faces).
  * Source: https://github.com/be5invis/Iosevka/releases/tag/v34.6.3 (PkgWebFont-Unhinted-IosevkaSlab)
  *
- * Each file drops the scripts and symbols no text here will need, such as Greek, Cyrillic, phonetics and box drawing:
+ * Each file drops scripts and symbols such as Greek, Cyrillic, box drawing and emoji:
  *   woff2_decompress iosevka-slab-regular.woff2
  *   hb-subset iosevka-slab-regular.ttf -o iosevka-slab-regular.ttf --unicodes="*" --unicodes-="<ranges>"
  *   woff2_compress iosevka-slab-regular.ttf
- * Ranges: U+370-58F,U+E00-E7F,U+10A0-10FF,U+1AB0-1AFF,U+1C80-1C8F,U+1D00-1DFF,U+1F00-1FFF,U+2300-257F,U+25A0-2BFF,
- *   U+2C00-2C7F,U+2DE0-2E7F,U+3200-32FF,U+4DC0-4DFF,U+A640-ABFF,U+E000-F8FF,U+10000-10FFFF
+ * Ranges: U+370-58F,U+E00-E7F,U+10A0-10FF,U+1AB0-1AFF,U+1C80-1C8F,U+1D00-1DFF,U+1F00-1FFF,U+2300-257F,U+2600-2C7F,
+ *   U+2DE0-2E7F,U+3200-32FF,U+4DC0-4DFF,U+A640-ABFF,U+E000-F8FF,U+10000-10FFFF
  */
 
 
