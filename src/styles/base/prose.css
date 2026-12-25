@@ -18,6 +18,7 @@
       color: var(--un-prose-headings, currentColor);
       font-weight: 600;
       line-height: 1.25;
+      text-wrap: balance;
     }
 
     & :where(a):not(:where(.not-prose, .not-prose *)) {
