@@ -39,10 +39,7 @@ export class LiteYouTubeEmbed extends HTMLElement {
 
     this.dataset.title = this.getAttribute('title') || ''
 
-    if (!this.querySelector('img')) {
-      this.style.backgroundImage = `url("https://i.ytimg.com/vi/${this.videoId}/hqdefault.jpg")`
-      this.upgradePosterImage()
-    }
+    if (!this.querySelector('img')) this.addPosterImage()
 
     if (!playBtnEl) {
       const buttonEl = document.createElement('button')
@@ -175,28 +172,34 @@ export class LiteYouTubeEmbed extends HTMLElement {
     return iframeEl
   }
 
+  // An image instead of a background, as only an image can wait until the video comes near the viewport.
+  addPosterImage() {
+    const posterEl = document.createElement('img')
+    posterEl.loading = 'lazy'
+    posterEl.alt = ''
+    posterEl.addEventListener('load', () => this.upgradePosterImage(posterEl), { once: true })
+    posterEl.src = `https://i.ytimg.com/vi/${this.videoId}/hqdefault.jpg`
+    this.prepend(posterEl)
+  }
+
   // Swaps the poster to `sddefault.webp` when YouTube has one.
   // See https://github.com/paulirish/lite-youtube-embed/blob/master/youtube-thumbnail-urls.md
-  upgradePosterImage() {
-    // Defer to reduce network contention.
-    setTimeout(() => {
-      const webpUrl = `https://i.ytimg.com/vi_webp/${this.videoId}/sddefault.webp`
-      const probeImg = new Image()
-      probeImg.fetchPriority = 'low'
-      // Match amphtml's referrer policy for the thumbnail probe.
-      // https://github.com/ampproject/amphtml/pull/3940
-      probeImg.referrerPolicy = 'origin'
-      probeImg.src = webpUrl
-      probeImg.onload = (event) => {
-        // YouTube serves a 120×90 placeholder instead of a 404 when the thumbnail
-        // is missing, so detect by dimensions.
-        const target = event.target as HTMLImageElement
-        const isPlaceholderImage = target.naturalHeight === 90 && target.naturalWidth === 120
-        if (isPlaceholderImage) return
+  upgradePosterImage(posterEl: HTMLImageElement) {
+    const webpUrl = `https://i.ytimg.com/vi_webp/${this.videoId}/sddefault.webp`
+    const probeImg = new Image()
+    probeImg.fetchPriority = 'low'
+    // Match amphtml's referrer policy for the thumbnail probe.
+    // https://github.com/ampproject/amphtml/pull/3940
+    probeImg.referrerPolicy = 'origin'
+    probeImg.src = webpUrl
+    probeImg.onload = (event) => {
+      // YouTube serves a 120×90 placeholder when the thumbnail is missing.
+      const target = event.target as HTMLImageElement
+      const isPlaceholderImage = target.naturalHeight === 90 && target.naturalWidth === 120
+      if (isPlaceholderImage) return
 
-        this.style.backgroundImage = `url("${webpUrl}")`
-      }
-    }, 100)
+      posterEl.src = webpUrl
+    }
   }
 }
 

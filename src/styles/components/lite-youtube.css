@@ -6,8 +6,6 @@
     width: 100%;
     aspect-ratio: 16/9;
     background-color: #000;
-    background-position: center center;
-    background-size: cover;
     cursor: pointer;
 
     &::before {
