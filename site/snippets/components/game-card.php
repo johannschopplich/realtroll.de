@@ -35,7 +35,8 @@ $screenshots = $game->screenshots()->map(fn ($i) => $i->url())->values();
             'file' => $logo,
             'scale' => 2,
             'class' => $isFeatured ? 'max-w-full h-auto' : 'mx-auto',
-            'alt' => $game->title()
+            'alt' => $game->title(),
+            'lazy' => !$isFeatured
           ]) ?>
         </figure>
       <?php elseif (!$isFeatured): ?>

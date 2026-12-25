@@ -17,7 +17,7 @@ $logo = $page->logo()->toFile();
     "
   >
     <?php if ($heroScreenshot = ($page->heroScreenshot()->toFile() ?? $page->screenshots()->first())): ?>
-      <img class="pixelated absolute inset-0 size-full object-cover" src="<?= $heroScreenshot->url() ?>" alt="" aria-hidden="true">
+      <img class="pixelated absolute inset-0 size-full object-cover" src="<?= $heroScreenshot->url() ?>" alt="" aria-hidden="true" fetchpriority="high">
     <?php endif ?>
     <div class="absolute inset-0 bg-primary-950/65" aria-hidden="true"></div>
     <div class="crt-overlay absolute inset-0" aria-hidden="true"></div>

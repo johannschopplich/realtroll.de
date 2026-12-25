@@ -12,12 +12,14 @@
  * @var string $class
  * @var \Kirby\Content\Field|string $alt
  * @var bool $pixelated
+ * @var bool $lazy
  */
 
 $scale ??= 1;
 $class ??= '';
 $alt ??= '';
 $pixelated ??= true;
+$lazy ??= true;
 
 if (!$file) return;
 
@@ -29,5 +31,6 @@ if (!$file) return;
   'src' => $file->url(),
   'width' => $file->width() ? $file->width() * $scale : null,
   'height' => $file->height() ? $file->height() * $scale : null,
-  'alt' => $alt
+  'alt' => $alt,
+  'loading' => $lazy ? 'lazy' : null
 ]) ?>>

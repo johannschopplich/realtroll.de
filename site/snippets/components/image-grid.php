@@ -20,9 +20,10 @@ $isFlex = $isIntrinsic || $isCentered;
       <img <?= attr([
         'class' => trim(($pixelated ? 'pixelated ' : '') . ($isIntrinsic ? 'mx-auto max-w-full h-auto' : 'w-full h-auto')),
         'src' => $file->url(),
-        'width' => $isIntrinsic ? $file->width() : null,
-        'height' => $isIntrinsic ? $file->height() : null,
-        'alt' => $file->alt()
+        'width' => $file->width(),
+        'height' => $file->height(),
+        'alt' => $file->alt(),
+        'loading' => 'lazy'
       ]) ?>>
       <?php if ($file->caption()->isNotEmpty()): ?>
         <figcaption class="<?= trim(($isIntrinsic ? 'mx-auto max-w-[16rem] ' : '') . 'mt-2 text-xs font-medium') ?>">
