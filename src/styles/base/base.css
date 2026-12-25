@@ -69,6 +69,11 @@
     overflow-y: scroll;
     /* Height of the navigation bar plus some room. */
     scroll-padding-top: calc(3.5rem + 2.5rem);
+
+    /* Focus inside the sticky navigation would otherwise scroll the page. */
+    &:has(#main-nav :focus) {
+      scroll-padding-top: 0;
+    }
   }
 
   body {
