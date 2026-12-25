@@ -5,6 +5,8 @@
       monospace;
     --un-prose-code-font-size: 0.875em;
 
+    overflow-wrap: break-word;
+
     /* A `.not-prose` element keeps its spacing in the flow; only its contents opt out. */
     & > :where(*:not(:last-child)):not(:where(.not-prose *)) {
       margin-bottom: var(--un-prose-space-y, 1rem);
