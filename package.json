@@ -21,7 +21,6 @@
     "@unocss/preset-icons": "^66.14.0",
     "@unocss/preset-wind4": "^66.14.0",
     "eslint": "^10.17.0",
-    "ofetch": "2.0.0-alpha.3",
     "oxfmt": "^0.84.0",
     "typescript": "^6.0.3",
     "unocss": "^66.14.0",

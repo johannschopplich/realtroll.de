@@ -1,4 +1,3 @@
-import { ofetch } from 'ofetch'
 import { upgradeRelativeTimestamps } from '../utils/index.ts'
 
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
@@ -147,9 +146,10 @@ export class CommentSection extends HTMLElement {
 
   async #fetchToken(): Promise<TokenResponse | undefined> {
     try {
-      return await ofetch<TokenResponse>(this.dataset.tokenUrl ?? '', {
+      const response = await fetch(this.dataset.tokenUrl ?? '', {
         headers: { Accept: 'application/json' },
       })
+      if (response.ok) return (await response.json()) as TokenResponse
     } catch {}
   }
 
@@ -265,13 +265,13 @@ export class CommentSection extends HTMLElement {
     }
 
     try {
-      const response = await ofetch.raw<SubmitResult>(this.dataset.submitUrl ?? '', {
+      const response = await fetch(this.dataset.submitUrl ?? '', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body,
-        ignoreResponseError: true,
       })
-      const data = response._data ?? ({} as SubmitResult)
+      // A proxy or server error can answer with HTML instead of JSON.
+      const data = (await response.json().catch(() => ({}))) as SubmitResult
 
       return response.ok
         ? { ok: true, html: data.html, anchor: data.anchor }
