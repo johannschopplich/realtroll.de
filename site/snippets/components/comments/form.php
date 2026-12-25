@@ -107,7 +107,7 @@ $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
         aria-invalid="false"
         aria-describedby="comment-text-error"
         class="
-          px-2 py-1.5 resize-y bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors
+          px-2 py-1.5 min-h-[calc(4lh+0.75rem+4px)] max-h-[70svh] resize-y [field-sizing:content] bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors
           focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus-visible:border-red-600
         "
       ></textarea>
