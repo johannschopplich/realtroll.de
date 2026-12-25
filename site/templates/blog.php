@@ -59,7 +59,7 @@ snippet('layouts/default', [
         <article
           id="<?= $article->slug() ?>"
           class="
-            blog-card relative scroll-mt-8xl
+            blog-card relative
             p-3xl mb-5xl
             bg-white border-2 border-primary-700
             last:mb-0

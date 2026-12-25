@@ -67,6 +67,8 @@
     background-color: var(--un-color-background);
     overflow-x: hidden;
     overflow-y: scroll;
+    /* Height of the navigation bar plus some room. */
+    scroll-padding-top: calc(3.5rem + 2.5rem);
   }
 
   body {

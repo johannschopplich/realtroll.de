@@ -16,7 +16,7 @@ $dateFormatter = dateFormatter(IntlDateFormatter::MEDIUM, IntlDateFormatter::SHO
   data-token-url="<?= esc(url('kommentare/token')) ?>"
   data-submit-url="<?= esc(url('kommentare')) ?>"
 >
-<section id="kommentare" class="scroll-mt-8xl">
+<section id="kommentare">
   <?php snippet('components/comments/thread', [
     'comments' => $comments,
     'dateFormatter' => $dateFormatter,

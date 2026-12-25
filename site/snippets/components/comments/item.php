@@ -11,7 +11,7 @@ $displayName = $comment->displayName();
 $hasReplyButton = ($withReply ?? true) === true;
 
 ?>
-<article id="<?= $comment->anchor() ?>" class="scroll-mt-8xl">
+<article id="<?= $comment->anchor() ?>">
   <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-2">
     <?php if ($developer !== null): ?>
       <span

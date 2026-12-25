@@ -13,7 +13,6 @@
     & :where(h1, h2, h3, h4, h5, h6) {
       font-family: var(--un-font-family-heading);
       line-height: var(--un-line-height-heading);
-      scroll-margin-top: var(--spacing-8xl);
     }
 
     & :where(h1) {
