@@ -30,7 +30,7 @@ $screenshots = $game->screenshots()->map(fn ($i) => $i->url())->values();
     <?php if ($isFeatured): ?><div class="md:grid md:grid-cols-2 md:items-center md:gap-5xl"><?php endif ?>
 
       <?php if ($logo): ?>
-        <figure class="<?php e($isFeatured, 'flex items-center justify-center mb-4xl md:mb-0', 'mb-4xl') ?>">
+        <h2 class="<?php e($isFeatured, 'flex items-center justify-center mb-4xl md:mb-0', 'mb-4xl') ?>">
           <?php snippet('components/pixel-image', [
             'file' => $logo,
             'scale' => 2,
@@ -38,7 +38,7 @@ $screenshots = $game->screenshots()->map(fn ($i) => $i->url())->values();
             'alt' => $game->title(),
             'lazy' => !$isFeatured
           ]) ?>
-        </figure>
+        </h2>
       <?php elseif (!$isFeatured): ?>
         <p class="flex items-center justify-center">(Kein Logo)</p>
       <?php endif ?>
