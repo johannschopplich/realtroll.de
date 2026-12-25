@@ -36,7 +36,7 @@ $screenshots = $game->screenshots()->map(fn ($i) => $i->url())->values();
             'scale' => 2,
             'class' => $isFeatured ? 'max-w-full h-auto' : 'mx-auto',
             'alt' => $game->title(),
-            'lazy' => !$isFeatured
+            'isLazy' => !$isFeatured
           ]) ?>
         </h2>
       <?php elseif (!$isFeatured): ?>

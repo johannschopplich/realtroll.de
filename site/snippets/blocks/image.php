@@ -15,7 +15,9 @@ $scale = $isPixelated ? max(1, $block->scale()->or(1)->toInt()) : 1;
     'scale' => $scale,
     'class' => 'mx-auto',
     'alt' => $block->alt(),
-    'pixelated' => $isPixelated
+    'pixelated' => $isPixelated,
+    // Listings render first blocks further down.
+    'isLazy' => !($block->isFirst() && $block->parent()->isActive())
   ]) ?>
   <?php if ($block->caption()->isNotEmpty()): ?>
     <figcaption><?= $block->caption()->permalinksToUrls() ?></figcaption>
