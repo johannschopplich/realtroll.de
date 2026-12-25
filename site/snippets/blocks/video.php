@@ -1,7 +1,5 @@
 <?php
 
-use Kirby\Http\Url;
-
 /** @var \Kirby\Cms\Block $block */
 
 $videoIdPattern =
@@ -31,7 +29,7 @@ $bgImage = $image?->thumb([
 ])->url();
 
 // Feed readers don't know the <lite-youtube> element – link a thumbnail instead.
-$isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
+$isFeed = in_array(kirby()->path(), ['feeds/rss', 'feeds/json'], true);
 
 ?>
 <figure>
