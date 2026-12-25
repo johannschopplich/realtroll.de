@@ -23,7 +23,7 @@ export default function () {
     body.addEventListener('focusin', reveal, { once: true })
     toggle.addEventListener('click', () => {
       reveal()
-      // The removed button would drop focus to the top of the page.
+      // The removed button would drop focus.
       body.tabIndex = -1
       body.focus({ preventScroll: true })
     })
