@@ -32,6 +32,7 @@ $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
   </div>
   <form
     data-comment-form
+    method="post"
     class="
       relative flex flex-col
       gap-lg px-lg py-lg
@@ -82,14 +83,14 @@ $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
         name="name"
         type="text"
         required
-        aria-required="true"
         maxlength="60"
         autocomplete="nickname"
         value="<?= esc($author ?? '') ?>"
+        aria-invalid="false"
         aria-describedby="comment-name-error"
         class="
           px-2 py-1.5 max-w-xs bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors
-          focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid]:border-red-600 aria-[invalid]:focus-visible:border-red-600
+          focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus-visible:border-red-600
         "
       >
       <p id="comment-name-error" data-error-for="name" class="text-sm text-red-700" hidden></p>
@@ -101,13 +102,13 @@ $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
         id="comment-text"
         name="text"
         required
-        aria-required="true"
         maxlength="4000"
         rows="4"
+        aria-invalid="false"
         aria-describedby="comment-text-error"
         class="
           px-2 py-1.5 resize-y bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors
-          focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid]:border-red-600 aria-[invalid]:focus-visible:border-red-600
+          focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus-visible:border-red-600
         "
       ></textarea>
       <p id="comment-text-error" data-error-for="text" class="text-sm text-red-700" hidden></p>

@@ -119,6 +119,12 @@ export class CommentSection extends HTMLElement {
   }
 
   #onReplyCancel = () => {
+    this.#clearReply()
+    // The cancel button hides along with the chip, so focus needs a new home.
+    this.#textArea.focus()
+  }
+
+  #clearReply() {
     if (this.#parentInput) this.#parentInput.value = ''
     if (this.#replyChip) this.#replyChip.hidden = true
     this.#stripMention()
@@ -236,12 +242,12 @@ export class CommentSection extends HTMLElement {
     upgradeRelativeTimestamps(this)
 
     this.#textArea.value = ''
-    this.#onReplyCancel()
+    this.#clearReply()
     window.turnstile?.reset(this.#turnstileWidgetId)
     if (this.#successEl) this.#successEl.textContent = 'Danke! Dein Kommentar ist jetzt online.'
 
     if (anchor) {
-      document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById(anchor)?.scrollIntoView()
     }
   }
 
@@ -311,8 +317,8 @@ export class CommentSection extends HTMLElement {
   #resetFeedback() {
     if (this.#statusEl) this.#statusEl.textContent = ''
     if (this.#successEl) this.#successEl.textContent = ''
-    for (const input of this.#form.querySelectorAll('[aria-invalid]')) {
-      input.removeAttribute('aria-invalid')
+    for (const input of this.#form.querySelectorAll('[aria-invalid="true"]')) {
+      input.setAttribute('aria-invalid', 'false')
     }
     for (const errorEl of this.#form.querySelectorAll<HTMLElement>('[data-error-for]')) {
       errorEl.textContent = ''
