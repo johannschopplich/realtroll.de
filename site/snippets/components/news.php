@@ -22,7 +22,7 @@ $dateFormatter = dateFormatter();
     </a>
   </header>
 
-  <ul class="grid gap-lg md:grid-cols-3">
+  <ul class="grid gap-lg md:grid-cols-3" role="list">
     <?php foreach ($posts as $post): ?>
       <?php $lead = $post->text()->toExcerpt(140) ?>
       <li class="group">

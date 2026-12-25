@@ -52,7 +52,7 @@ snippet('layouts/default', slots: true);
   <?php endif ?>
 
   <div class="content-prose mt-7xl">
-    <ol class="ps-0 list-none space-y-xl">
+    <ol class="ps-0 list-none space-y-xl" role="list">
       <?php foreach ($chapters as $index => $chapter): ?>
         <li>
           <details id="<?= $chapter['id'] ?>" class="group relative bg-theme-background border-2 border-primary-700 open:shadow-solid">

@@ -32,7 +32,7 @@ if (!$page->isHomePage() && $game->engine()->isNotEmpty()) {
 
 if ($chips === []) return;
 ?>
-<ul class="chip-row-<?= $size ?> ps-0 list-none <?= $classes ?>">
+<ul class="chip-row-<?= $size ?> ps-0 list-none <?= $classes ?>" role="list">
   <?php foreach ($chips as $chip): ?>
     <li class="chip-<?= $appearance ?>-<?= $size ?><?php e($chip['icon'] ?? null, ' inline-flex items-center gap-2') ?>">
       <?php if ($chip['icon'] ?? null): ?>

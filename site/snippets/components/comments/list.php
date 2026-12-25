@@ -11,7 +11,7 @@ $topLevel = $thread->topLevel();
 <?php if ($topLevel === []): ?>
   <p class="mb-5xl text-contrast-medium">Noch nichts hier. Schreib den ersten Kommentar.</p>
 <?php else: ?>
-  <ol class="flex flex-col gap-4xl mb-7xl list-none">
+  <ol class="flex flex-col gap-4xl mb-7xl list-none" role="list">
     <?php foreach ($topLevel as $comment): ?>
       <li>
         <?php snippet('components/comments/item', [
@@ -24,7 +24,7 @@ $topLevel = $thread->topLevel();
         <?php $replies = $thread->repliesTo($comment) ?>
         <?php if ($replies !== []): ?>
           <?php $lastReplyIndex = count($replies) - 1 ?>
-          <ul class="flex flex-col gap-2xl mt-2xl ml-2xl list-none md:ml-4xl">
+          <ul class="flex flex-col gap-2xl mt-2xl ml-2xl list-none md:ml-4xl" role="list">
             <?php foreach ($replies as $replyIndex => $reply): ?>
               <?php
                 $isFirstReply = $replyIndex === 0;
