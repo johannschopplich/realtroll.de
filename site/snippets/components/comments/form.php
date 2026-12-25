@@ -59,7 +59,7 @@ $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
         class="inline-flex items-center justify-center min-w-6 min-h-6 text-primary-700"
         aria-label="Antwort verwerfen"
       >
-        <span class="i-dinkie-icons-diagonal-cross-small" aria-hidden="true"></span>
+        <span class="i-dinkie-icons-diagonal-cross-small size-[round(1.1em,4px)]" aria-hidden="true"></span>
       </button>
     </div>
 

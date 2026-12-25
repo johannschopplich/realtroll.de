@@ -258,8 +258,9 @@ export default defineConfig<Theme>({
     presetIcons({
       extraProperties: {
         display: 'inline-block',
-        width: '1.1em',
-        height: '1.1em',
+        // Most icons have a 12-pixel grid: steps of 6px keep each of its pixels whole at 2x.
+        width: 'round(1.1em, 6px)',
+        height: 'round(1.1em, 6px)',
         'vertical-align': 'text-bottom',
         // Forced colors would paint the icon's background in the page color.
         'forced-color-adjust': 'preserve-parent-color',

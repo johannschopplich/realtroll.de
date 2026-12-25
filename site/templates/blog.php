@@ -114,7 +114,7 @@ snippet('layouts/default', [
           <?php $commentCount = $article->comments()->count() ?>
           <?php if ($commentCount > 0 || $article->acceptsComments()): ?>
             <a href="<?= $article->url() ?>#kommentare" class="group link-primary flex w-fit mt-xl text-sm">
-              <span class="i-dinkie-icons-speech-balloon-small shrink-0" aria-hidden="true"></span>
+              <span class="i-dinkie-icons-speech-balloon-small shrink-0 size-[round(1.1em,4px)]" aria-hidden="true"></span>
               <span
                 class="
                   link-default [--un-decoration-color:transparent]
