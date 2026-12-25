@@ -28,7 +28,7 @@ snippet('layouts/default', slots: true);
   <?php snippet('components/page-title', [
     'eyebrow' => 'Auszeichnungen &amp; Presse',
     'title' => $page->title()->value(),
-    'intro' => $page->intro()->isNotEmpty() ? $page->intro()->value() : null
+    'intro' => $page->intro()->isNotEmpty() ? $page->intro()->permalinksToUrls()->value() : null
   ]) ?>
 </div>
 
