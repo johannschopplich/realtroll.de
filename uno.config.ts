@@ -261,6 +261,8 @@ export default defineConfig<Theme>({
         width: '1.1em',
         height: '1.1em',
         'vertical-align': 'text-bottom',
+        // Forced colors would paint the icon's background in the page color.
+        'forced-color-adjust': 'preserve-parent-color',
       },
     }),
   ],
