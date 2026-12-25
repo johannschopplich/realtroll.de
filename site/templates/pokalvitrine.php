@@ -32,7 +32,8 @@ snippet('layouts/default', slots: true);
   ]) ?>
 </div>
 
-<div class="content-lg mt-7xl">
+<?php /* The scroll margin keeps focused links clear of the sticky year. */ ?>
+<div class="content-lg mt-7xl [&_a]:scroll-mt-8">
   <?php $lastYear = null ?>
   <?php foreach ($entries as $entry): ?>
     <?php $year = $entry->year()->value() ?>
