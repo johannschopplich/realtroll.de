@@ -6,6 +6,10 @@ snippet('layouts/default', slots: true);
 
 $dateFormatter = dateFormatter();
 
+$directionClass = 'label-caps block mb-0.5 text-xs leading-none text-theme-base';
+$titleClass = 'line-clamp-2 w-full text-sm font-medium leading-tight text-balance';
+$linkClass = 'label-caps link-default [--un-decoration-color:transparent] group-hover:decoration-current group-focus-visible:decoration-current';
+
 ?>
 
 <article class="content-prose">
@@ -54,8 +58,8 @@ $dateFormatter = dateFormatter();
         group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none
       "
     >
-      <span class="label-caps block mb-0.5 text-xs leading-none text-theme-base">Neuer</span>
-      <span class="line-clamp-2 w-full text-sm font-medium leading-tight text-balance"><?= $page->nextListed()->title()->escape() ?></span>
+      <span class="<?= $directionClass ?>">Neuer</span>
+      <span class="<?= $titleClass ?>"><?= $page->nextListed()->title()->escape() ?></span>
     </span>
   </a>
 <?php endif ?>
@@ -76,8 +80,8 @@ $dateFormatter = dateFormatter();
         group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none
       "
     >
-      <span class="label-caps block mb-0.5 text-xs leading-none text-theme-base">Älter</span>
-      <span class="line-clamp-2 w-full text-sm font-medium leading-tight text-balance"><?= $page->prevListed()->title()->escape() ?></span>
+      <span class="<?= $directionClass ?>">Älter</span>
+      <span class="<?= $titleClass ?>"><?= $page->prevListed()->title()->escape() ?></span>
     </span>
     <span
       class="
@@ -102,22 +106,12 @@ $dateFormatter = dateFormatter();
         "
         aria-hidden="true"
       ></span>
-      <span
-        class="
-          label-caps link-default [--un-decoration-color:transparent]
-          group-hover:decoration-current group-focus-visible:decoration-current
-        "
-      >Neuer</span>
+      <span class="<?= $linkClass ?>">Neuer</span>
     </a>
   <?php else: ?><span></span><?php endif ?>
   <?php if ($page->prevListed()): ?>
     <a href="<?= $page->prevListed()->url() ?>" class="link-primary group">
-      <span
-        class="
-          label-caps link-default [--un-decoration-color:transparent]
-          group-hover:decoration-current group-focus-visible:decoration-current
-        "
-      >Älter</span>
+      <span class="<?= $linkClass ?>">Älter</span>
       <span
         class="
           i-dinkie-icons-right-arrow-circled

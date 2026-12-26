@@ -7,6 +7,8 @@ $turnstileSitekey = kirby()->option('realtroll.comments.turnstile.sitekey');
 $user = kirby()->user();
 $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
 
+$syntaxClass = 'font-mono text-xs whitespace-nowrap text-contrast-medium';
+
 ?>
 <div
   class="
@@ -128,17 +130,17 @@ $author = $user?->name()->isNotEmpty() === true ? $user->name()->value() : null;
           Formatier-Spickzettel
         </summary>
         <dl class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1 mt-2 text-sm">
-          <dt class="font-mono text-xs whitespace-nowrap text-contrast-medium">**fett**</dt>
+          <dt class="<?= $syntaxClass ?>">**fett**</dt>
           <dd><strong>fett</strong></dd>
-          <dt class="font-mono text-xs whitespace-nowrap text-contrast-medium">*kursiv*</dt>
+          <dt class="<?= $syntaxClass ?>">*kursiv*</dt>
           <dd><em>kursiv</em></dd>
-          <dt class="font-mono text-xs whitespace-nowrap text-contrast-medium">~~quatsch~~</dt>
+          <dt class="<?= $syntaxClass ?>">~~quatsch~~</dt>
           <dd><del class="line-through">quatsch</del></dd>
-          <dt class="font-mono text-xs whitespace-nowrap text-contrast-medium">[Text](URL)</dt>
+          <dt class="<?= $syntaxClass ?>">[Text](URL)</dt>
           <dd><span class="text-primary-700 underline">Link</span></dd>
-          <dt class="font-mono text-xs whitespace-nowrap text-contrast-medium">- Punkt</dt>
+          <dt class="<?= $syntaxClass ?>">- Punkt</dt>
           <dd>&bull;&nbsp;Liste</dd>
-          <dt class="font-mono text-xs whitespace-nowrap text-contrast-medium">&gt; Zitat</dt>
+          <dt class="<?= $syntaxClass ?>">&gt; Zitat</dt>
           <dd class="ps-2 text-contrast-medium border-s-2 border-[color:var(--tw-color-stone-300)]">Zitat</dd>
         </dl>
       </details>

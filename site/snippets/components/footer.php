@@ -17,6 +17,9 @@ $columns = site()->footerColumns()->toStructure()->filter(
 
 $columnCount = 1 + $columns->count() + ($socialLinks->isNotEmpty() ? 1 : 0);
 
+$columnClass = 'flex flex-col items-center md:items-start';
+$headingClass = 'label-caps mb-2 text-xs text-contrast-medium';
+
 ?>
 <footer class="sticky bottom-0 z-0 bg-theme-background">
   <div
@@ -46,8 +49,8 @@ $columnCount = 1 + $columns->count() + ($socialLinks->isNotEmpty() ? 1 : 0);
         </div>
 
         <?php foreach ($columns as $column): ?>
-          <nav class="flex flex-col items-center md:items-start" aria-label="<?= $column->heading()->escape() ?>">
-            <p class="label-caps mb-2 text-xs text-contrast-medium"><?= $column->heading()->escape() ?></p>
+          <nav class="<?= $columnClass ?>" aria-label="<?= $column->heading()->escape() ?>">
+            <p class="<?= $headingClass ?>"><?= $column->heading()->escape() ?></p>
             <?php foreach ($column->links()->toPages() as $linkPage): ?>
               <a href="<?= $linkPage->url() ?>" class="link-default text-sm"><?= $linkPage->title()->escape() ?></a>
             <?php endforeach ?>
@@ -55,8 +58,8 @@ $columnCount = 1 + $columns->count() + ($socialLinks->isNotEmpty() ? 1 : 0);
         <?php endforeach ?>
 
         <?php if ($socialLinks->isNotEmpty()): ?>
-          <nav class="flex flex-col items-center md:items-start" aria-label="Folgen">
-            <p class="label-caps mb-2 text-xs text-contrast-medium">Folgen</p>
+          <nav class="<?= $columnClass ?>" aria-label="Folgen">
+            <p class="<?= $headingClass ?>">Folgen</p>
             <ul class="group flex items-center gap-3" role="list">
               <?php foreach ($socialLinks as $link): ?>
                 <?php $social = $socials[$link->platform()->value()] ?>
