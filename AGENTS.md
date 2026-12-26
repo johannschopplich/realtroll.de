@@ -10,6 +10,7 @@ pnpm build
 pnpm lint
 pnpm format:check
 pnpm test:types
+composer test
 scripts/sync-content.sh --upload   # dry run; --apply rsyncs storage/content (not in git), --download pulls
 ```
 
