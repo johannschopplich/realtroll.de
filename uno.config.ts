@@ -171,26 +171,9 @@ export default defineConfig<Theme>({
         return `${buttonBase} ${sharedStyles} text-white bg-${color}`
       },
     ],
-    [
-      /^chip-row-(sm|base|lg)$/,
-      ([, size]) =>
-        `flex flex-wrap items-center font-medium ${
-          size === 'lg' ? 'gap-2.5 text-sm' : size === 'sm' ? 'gap-1.5 text-xs' : 'gap-2 text-xs'
-        }`,
-    ],
-    [
-      /^chip-(bevel|glass)-(sm|base|lg)$/,
-      ([, appearance, size]) => {
-        const surface =
-          appearance === 'bevel'
-            ? 'text-primary-800 bg-primary-100 border-t-primary-50 border-l-primary-50 border-b-primary-400 border-r-primary-400'
-            : 'text-primary-50 bg-white/10 backdrop-blur-[1px] border-t-white/30 border-l-white/30 border-b-primary-950/60 border-r-primary-950/60'
-        return `${
-          size === 'lg' ? 'px-2.5 py-1.5' : size === 'sm' ? 'px-1.5 py-0.5 text-xs' : 'px-2 py-1'
-        } leading-none ${surface} border-2`
-      },
-    ],
     {
+      'chip-bevel':
+        'text-primary-800 bg-primary-100 border-2 border-t-primary-50 border-l-primary-50 border-b-primary-400 border-r-primary-400',
       'corner-square':
         'absolute block bg-theme-background border-2 border-primary-700 pointer-events-none',
       'display-title':
@@ -216,11 +199,6 @@ export default defineConfig<Theme>({
     'invisible',
     // Enforce `--spacing-9xl` to be generated.
     ...['xl', '9xl'].flatMap((size) => [`pt-${size}`]),
-    ...['sm', 'base', 'lg'].flatMap((size) => [
-      `chip-row-${size}`,
-      `chip-bevel-${size}`,
-      `chip-glass-${size}`,
-    ]),
   ],
   preflights: [
     {
