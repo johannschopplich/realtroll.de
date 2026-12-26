@@ -133,22 +133,6 @@
     outline: none;
   }
 
-  .bg-polka-grid {
-    background-color: var(--un-color-background);
-    background-image: radial-gradient(
-      var(--un-color-primary-200) 1px,
-      var(--un-color-background) 1px
-    );
-    background-size: 50px 50px;
-  }
-
-  .bg-graph-paper {
-    background-image:
-      linear-gradient(var(--un-color-primary-100) 1px, transparent 1px),
-      linear-gradient(90deg, var(--un-color-primary-100) 1px, transparent 1px);
-    background-size: 12px 12px;
-  }
-
   .bg-starfield {
     background: url('../../assets/img/bg-pattern.svg') center top repeat fixed;
   }

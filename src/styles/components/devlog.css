@@ -1,0 +1,7 @@
+@layer components {
+  @keyframes devlog-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}

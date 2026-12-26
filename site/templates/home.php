@@ -36,7 +36,7 @@ snippet('layouts/default', [
   aria-hidden="true"
 >
   <img class="pixelated absolute inset-0 size-full object-cover" alt="">
-  <span class="recess-overlay absolute inset-0" aria-hidden="true"></span>
+  <span class="absolute inset-0 shadow-[inset_0_8px_14px_-7px_rgb(0_0_0_/_0.65),inset_0_0_0_1px_rgb(0_0_0_/_0.15)]" aria-hidden="true"></span>
   <figcaption
     class="
       absolute inset-x-0 bottom-0

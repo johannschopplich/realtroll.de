@@ -97,20 +97,6 @@ export default defineConfig<Theme>({
     container: {
       prose: '75ch',
     },
-    animation: {
-      keyframes: {
-        'devlog-blink': '{50%{opacity:0}}',
-      },
-      durations: {
-        'devlog-blink': '1.125s',
-      },
-      timingFns: {
-        'devlog-blink': 'steps(1)',
-      },
-      counts: {
-        'devlog-blink': 'infinite',
-      },
-    },
   },
   rules: [
     [
@@ -142,12 +128,6 @@ export default defineConfig<Theme>({
           'repeating-linear-gradient(rgb(0 0 0 / 0.26) 0 1px, transparent 1px 3px)',
         ].join(', '),
         'box-shadow': 'inset 0 0 4rem rgb(0 0 0 / 0.7)',
-      },
-    ],
-    [
-      'recess-overlay',
-      {
-        'box-shadow': 'inset 0 8px 14px -7px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(0 0 0 / 0.15)',
       },
     ],
   ],
