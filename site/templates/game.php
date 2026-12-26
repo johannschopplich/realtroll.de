@@ -20,7 +20,7 @@ $logo = $page->logo()->toFile();
       <img class="pixelated absolute inset-0 size-full object-cover" src="<?= $heroScreenshot->url() ?>" alt="" aria-hidden="true" fetchpriority="high">
     <?php endif ?>
     <div class="absolute inset-0 bg-primary-950/65" aria-hidden="true"></div>
-    <div class="crt-overlay absolute inset-0" aria-hidden="true"></div>
+    <div class="crt-overlay absolute inset-0 shadow-[inset_0_0_4rem_rgb(0_0_0_/_0.7)] pointer-events-none" aria-hidden="true"></div>
     <div class="relative py-8xl px-3xl text-center">
       <h1 class="<?php e($logo, 'sr-only', 'display-title hyphenate') ?>"><?= $page->title()->escape() ?></h1>
       <?php if ($logo): ?>
