@@ -44,12 +44,7 @@ $hasReplyButton = ($withReply ?? true) === true;
         <?= $isReply === true ? 'data-reply-nested' : '' ?>
       >
         <span class="i-dinkie-icons-left-hook-arrow shrink-0" aria-hidden="true"></span>
-        <span
-          class="
-            link-default [--un-decoration-color:transparent]
-            group-hover:decoration-current group-focus-visible:decoration-current
-          "
-        >Antworten</span>
+        <span class="link-default underline-on-hover">Antworten</span>
       </button>
     <?php endif ?>
   </div>

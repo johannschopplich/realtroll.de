@@ -11,7 +11,7 @@ $dateFormatter = dateFormatter();
   <header class="flex items-center justify-between gap-lg mb-5xl">
     <h2 class="font-heading text-2xl leading-none text-primary-700">Aus der Werkstatt</h2>
     <a href="<?= $blog->url() ?>" class="group link-primary shrink-0 text-sm">
-      <span class="link-default [--un-decoration-color:transparent] group-hover:decoration-current">Alle Neuigkeiten</span>
+      <span class="link-default underline-on-hover">Alle Neuigkeiten</span>
       <span
         class="
           i-dinkie-icons-right-arrow-circled transition-transform
@@ -29,7 +29,7 @@ $dateFormatter = dateFormatter();
         <a
           href="<?= $blog->url() ?>#<?= $post->slug() ?>"
           class="
-            flex flex-col h-full p-2xl
+            group flex flex-col h-full p-2xl
             bg-white border-2 border-primary-700
             transition-[transform,box-shadow]
             md:p-3xl md:group-hover:translate-[-4px] md:group-hover:shadow-solid md:group-active:translate-0
@@ -43,7 +43,7 @@ $dateFormatter = dateFormatter();
             <p class="text-sm text-contrast-medium line-clamp-3"><?= esc($lead) ?></p>
           <?php endif ?>
           <span class="link-primary mt-auto pt-lg text-sm">
-            <span class="link-default [--un-decoration-color:transparent] group-hover:decoration-current">Weiterlesen</span>
+            <span class="link-default underline-on-hover">Weiterlesen</span>
           </span>
         </a>
       </li>

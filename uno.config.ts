@@ -224,6 +224,9 @@ export default defineConfig<Theme>({
       'display-title':
         'font-heading font-700 leading-none text-[clamp(var(--un-text-3xl),5vw,4rem)] text-primary-700',
       'label-caps': 'font-medium uppercase tracking-wider',
+      // For text with `link-default` in a link that is the `group`.
+      'underline-on-hover':
+        '[--un-decoration-color:transparent] group-hover:decoration-current group-focus-visible:decoration-current',
     },
   ],
   variants: [

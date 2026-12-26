@@ -36,8 +36,6 @@ $window = array_values(array_filter(
   fn ($n) => $n === 1 || $n === $pages || abs($n - $currentPage) <= 1
 ));
 
-$linkClass = 'link-default [--un-decoration-color:transparent] group-hover:decoration-current group-focus-visible:decoration-current';
-
 snippet('layouts/default', [
   'header' => [
     'image' => asset('assets/img/neues.gif'),
@@ -55,7 +53,7 @@ snippet('layouts/default', [
 <?php if ($pagination->total() === 0): ?>
   <p class="content-prose text-center text-contrast-medium">Noch keine Einträge.</p>
 <?php else: ?>
-  <div class="pb-4xl bg-starfield">
+  <div class="bg-starfield pb-4xl">
     <div class="content-lg">
       <?php foreach ($articles as $article): ?>
         <article
@@ -100,7 +98,7 @@ snippet('layouts/default', [
             data-clamp-toggle
             hidden
           >
-            <span class="<?= $linkClass ?>">Weiterlesen<span class="sr-only">: <?= $article->title()->escape() ?></span></span>
+            <span class="link-default underline-on-hover">Weiterlesen<span class="sr-only">: <?= $article->title()->escape() ?></span></span>
             <span
               class="
                 i-dinkie-icons-right-then-curving-down-arrow
@@ -114,7 +112,7 @@ snippet('layouts/default', [
           <?php if ($commentCount > 0 || $article->acceptsComments()): ?>
             <a href="<?= $article->url() ?>#kommentare" class="group link-primary flex w-fit mt-xl text-sm">
               <span class="i-dinkie-icons-speech-balloon-small shrink-0 size-[round(1.1em,4px)]" aria-hidden="true"></span>
-              <span class="<?= $linkClass ?>"><?= $commentCount > 0 ? $commentCount . ' ' . ($commentCount === 1 ? 'Kommentar' : 'Kommentare') : 'Schreib den ersten Kommentar' ?></span>
+              <span class="link-default underline-on-hover"><?= $commentCount > 0 ? $commentCount . ' ' . ($commentCount === 1 ? 'Kommentar' : 'Kommentare') : 'Schreib den ersten Kommentar' ?></span>
             </a>
           <?php endif ?>
         </article>

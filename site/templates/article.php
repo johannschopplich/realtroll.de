@@ -8,7 +8,6 @@ $dateFormatter = dateFormatter();
 
 $directionClass = 'label-caps block mb-0.5 text-xs leading-none text-theme-base';
 $titleClass = 'line-clamp-2 w-full text-sm font-medium leading-tight text-balance';
-$linkClass = 'label-caps link-default [--un-decoration-color:transparent] group-hover:decoration-current group-focus-visible:decoration-current';
 
 ?>
 
@@ -106,12 +105,12 @@ $linkClass = 'label-caps link-default [--un-decoration-color:transparent] group-
         "
         aria-hidden="true"
       ></span>
-      <span class="<?= $linkClass ?>">Neuer</span>
+      <span class="label-caps link-default underline-on-hover">Neuer</span>
     </a>
   <?php else: ?><span></span><?php endif ?>
   <?php if ($page->prevListed()): ?>
     <a href="<?= $page->prevListed()->url() ?>" class="link-primary group">
-      <span class="<?= $linkClass ?>">Älter</span>
+      <span class="label-caps link-default underline-on-hover">Älter</span>
       <span
         class="
           i-dinkie-icons-right-arrow-circled
