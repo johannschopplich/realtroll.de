@@ -43,7 +43,7 @@ $bottomEdge ??= 'divider';
 </head>
 <body class="overflow-x-clip min-h-dvh" data-template="<?= $page->intendedTemplate()->name() ?>">
 
-  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+  <a href="#main" class="absolute top-4 left-4 z-40 px-3 py-2 text-white bg-primary-600 hover:bg-primary-800 not-focus:sr-only">Zum Inhalt springen</a>
 
   <div
     class="
