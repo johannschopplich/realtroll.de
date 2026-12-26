@@ -97,6 +97,20 @@ export default defineConfig<Theme>({
     container: {
       prose: '75ch',
     },
+    animation: {
+      keyframes: {
+        'devlog-blink': '{50%{opacity:0}}',
+      },
+      durations: {
+        'devlog-blink': '1.125s',
+      },
+      timingFns: {
+        'devlog-blink': 'steps(1)',
+      },
+      counts: {
+        'devlog-blink': 'infinite',
+      },
+    },
   },
   rules: [
     [
@@ -118,6 +132,34 @@ export default defineConfig<Theme>({
       },
     ],
     ['pixelated', { 'image-rendering': 'pixelated' }],
+    [
+      'bg-polka-grid',
+      {
+        background:
+          'radial-gradient(var(--un-color-primary-200) 1px, var(--un-color-background) 1px) 0 0 / 50px 50px var(--un-color-background)',
+      },
+    ],
+    [
+      'bg-graph-paper',
+      {
+        'background-image':
+          'linear-gradient(var(--un-color-primary-100) 1px, transparent 1px), linear-gradient(90deg, var(--un-color-primary-100) 1px, transparent 1px)',
+        'background-size': '12px 12px',
+      },
+    ],
+    ['bg-starfield', { background: "url('../assets/img/bg-pattern.svg') center top repeat fixed" }],
+    [
+      'crt-overlay',
+      {
+        'pointer-events': 'none',
+        background: [
+          'radial-gradient(75% 55% at 50% 34%, rgb(255 255 255 / 0.12), transparent 60%)',
+          'radial-gradient(130% 130% at 50% 50%, transparent 42%, rgb(0 0 0 / 0.6) 100%)',
+          'repeating-linear-gradient(rgb(0 0 0 / 0.26) 0 1px, transparent 1px 3px)',
+        ].join(', '),
+        'box-shadow': 'inset 0 0 4rem rgb(0 0 0 / 0.7)',
+      },
+    ],
   ],
   shortcuts: [
     [
@@ -159,9 +201,24 @@ export default defineConfig<Theme>({
         return `${buttonBase} ${sharedStyles} text-white bg-${color}`
       },
     ],
+    [
+      /^chip-row-(base|lg)$/,
+      ([, size]) =>
+        `flex flex-wrap items-center ${
+          size === 'lg' ? 'gap-2.5 text-sm' : 'gap-2 text-xs'
+        } font-medium`,
+    ],
+    [
+      /^chip-(bevel|glass)-(base|lg)$/,
+      ([, appearance, size]) => {
+        const surface =
+          appearance === 'bevel'
+            ? 'text-primary-800 bg-primary-100 border-t-primary-50 border-l-primary-50 border-b-primary-400 border-r-primary-400'
+            : 'text-primary-50 bg-white/10 border-t-white/30 border-l-white/30 border-b-primary-950/60 border-r-primary-950/60 backdrop-blur-[1px]'
+        return `${size === 'lg' ? 'px-2.5 py-1.5' : 'px-2 py-1'} leading-none border-2 ${surface}`
+      },
+    ],
     {
-      'chip-bevel':
-        'text-primary-800 bg-primary-100 border-2 border-t-primary-50 border-l-primary-50 border-b-primary-400 border-r-primary-400',
       'corner-square':
         'absolute block bg-theme-background border-2 border-primary-700 pointer-events-none',
       'display-title':
@@ -187,6 +244,11 @@ export default defineConfig<Theme>({
     'invisible',
     // Enforce `--spacing-9xl` to be generated.
     ...['xl', '9xl'].flatMap((size) => [`pt-${size}`]),
+    ...['base', 'lg'].flatMap((size) => [
+      `chip-row-${size}`,
+      `chip-bevel-${size}`,
+      `chip-glass-${size}`,
+    ]),
   ],
   preflights: [
     {

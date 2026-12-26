@@ -17,7 +17,7 @@ if (!$post) return;
       text-xs leading-none text-primary-800 border-2 border-primary-700
     "
   >
-    <span class="inline-block size-2 bg-primary-700 motion-safe:animate-[devlog-blink_1.125s_steps(1)_infinite]" aria-hidden="true"></span>
+    <span class="inline-block size-2 bg-primary-700 motion-safe:animate-devlog-blink" aria-hidden="true"></span>
     Neues
   </span>
   <time class="hidden shrink-0 text-contrast-medium sm:inline" datetime="<?= $post->date()->toDate('c') ?>"><?= $post->date()->toDate('d.m.Y') ?></time>

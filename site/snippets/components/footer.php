@@ -22,13 +22,7 @@ $headingClass = 'label-caps mb-2 text-xs text-contrast-medium';
 
 ?>
 <footer class="sticky bottom-0 z-0 bg-theme-background">
-  <div
-    class="
-      relative pt-7xl pb-3xl
-      bg-[linear-gradient(var(--un-color-primary-100)_1px,transparent_1px),linear-gradient(90deg,var(--un-color-primary-100)_1px,transparent_1px)] bg-[length:12px_12px]
-      md:pt-[calc(var(--spacing-9xl)+var(--spacing-xl))]
-    "
-  >
+  <div class="bg-graph-paper relative pt-7xl pb-3xl md:pt-[calc(var(--spacing-9xl)+var(--spacing-xl))]">
     <div class="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
       <svg class="absolute inset-x-0 bottom-0 mx-auto w-full max-w-screen-lg opacity-5" viewBox="40 0 3880 760" focusable="false">
         <text x="0" y="760" font-size="1000" text-anchor="start" class="font-heading font-bold fill-primary-700">real Troll</text>

@@ -47,8 +47,7 @@ $bottomEdge ??= 'divider';
 
   <div
     class="
-      relative z-1 min-h-dvh
-      bg-theme-background bg-[radial-gradient(var(--un-color-primary-200)_1px,var(--un-color-background)_1px)] bg-[length:50px_50px]
+      bg-polka-grid relative z-1 min-h-dvh
       <?php e($bottomEdge === 'border', 'border-b-2 border-primary-700') ?>
     "
   >

@@ -62,7 +62,7 @@ snippet('layouts/default', slots: true);
                 [&::-webkit-details-marker]:hidden
               "
             >
-              <span class="chip-bevel px-2 py-1 font-heading leading-none"><?= $index + 1 ?></span>
+              <span class="chip-bevel-base font-heading"><?= $index + 1 ?></span>
               <h2 class="flex-1 my-0 font-heading font-normal text-base leading-heading text-primary-700"><?= esc($chapter['title']) ?></h2>
               <span class="font-heading text-xl text-primary-700 group-open:hidden" aria-hidden="true">+</span>
               <span class="hidden font-heading text-xl text-primary-700 group-open:inline" aria-hidden="true">−</span>

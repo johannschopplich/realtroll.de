@@ -132,8 +132,4 @@
   [tabindex='-1']:focus-visible {
     outline: none;
   }
-
-  .bg-starfield {
-    background: url('../../assets/img/bg-pattern.svg') center top repeat fixed;
-  }
 }
