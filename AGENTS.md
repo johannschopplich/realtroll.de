@@ -29,6 +29,7 @@ scripts/sync-content.sh --upload   # dry run; --apply rsyncs storage/content (no
   very end of the string: `max-*` first, then ascending `sm:` → `md:` → `lg:` →
   `xl:`; within one breakpoint loosely follow the base group order, with
   breakpoint+state combos at the end of that run. Loose ordering within groups.
+- The UnoCSS scanner misses a class glued to `<?php` or built from parts. A running `unocss --watch` sees a new file only after a restart.
 - Vertical section-gaps by role: navbar → first content (headerless pages)
   `5xl`; title/header → body `7xl` (hero pages like `game` keep `8xl`);
   trailing nav (section-divider, back-link, pagination) `8xl`.
