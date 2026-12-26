@@ -227,6 +227,8 @@ export default defineConfig<Theme>({
       // For text with `link-default` in a link that is the `group`.
       'underline-on-hover':
         '[--un-decoration-color:transparent] group-hover:decoration-current group-focus-visible:decoration-current',
+      field:
+        'px-2 py-1.5 bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus-visible:border-red-600',
     },
   ],
   variants: [

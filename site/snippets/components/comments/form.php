@@ -90,10 +90,7 @@ $syntaxClass = 'font-mono text-xs whitespace-nowrap text-contrast-medium';
         value="<?= esc($author ?? '') ?>"
         aria-invalid="false"
         aria-describedby="comment-name-error"
-        class="
-          px-2 py-1.5 max-w-xs bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors
-          focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus-visible:border-red-600
-        "
+        class="field max-w-xs"
       >
       <p id="comment-name-error" data-error-for="name" class="text-sm text-red-700" hidden></p>
     </div>
@@ -108,10 +105,7 @@ $syntaxClass = 'font-mono text-xs whitespace-nowrap text-contrast-medium';
         rows="4"
         aria-invalid="false"
         aria-describedby="comment-text-error"
-        class="
-          px-2 py-1.5 min-h-[calc(4lh+0.75rem+4px)] max-h-[70svh] resize-y [field-sizing:content] bg-white border-2 border-[color:var(--tw-color-stone-400)] transition-colors
-          focus-visible:border-primary-700 focus-visible:outline-hidden aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus-visible:border-red-600
-        "
+        class="field min-h-[calc(4lh+0.75rem+4px)] max-h-[70svh] resize-y [field-sizing:content]"
       ></textarea>
       <p id="comment-text-error" data-error-for="text" class="text-sm text-red-700" hidden></p>
 
