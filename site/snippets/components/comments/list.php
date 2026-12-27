@@ -1,7 +1,6 @@
 <?php
 
 /** @var \Kirby\Cms\Pages $comments Visible comments, oldest-first */
-/** @var IntlDateFormatter $dateFormatter */
 /** @var bool $withReply Reply buttons off when the article no longer accepts comments */
 
 $thread = new \RealTroll\Comments\CommentThread($comments);
@@ -16,7 +15,6 @@ $topLevel = $thread->topLevel();
       <li>
         <?php snippet('components/comments/item', [
           'comment' => $comment,
-          'dateFormatter' => $dateFormatter,
           'isReply' => false,
           'withReply' => $withReply ?? true
         ]) ?>
@@ -47,7 +45,6 @@ $topLevel = $thread->topLevel();
                 <span class="absolute -left-3 top-2.5 h-[2px] w-2 bg-contrast-lower md:-left-5 md:w-4" aria-hidden="true"></span>
                 <?php snippet('components/comments/item', [
                   'comment' => $reply,
-                  'dateFormatter' => $dateFormatter,
                   'isReply' => true,
                   'withReply' => $withReply ?? true
                 ]) ?>

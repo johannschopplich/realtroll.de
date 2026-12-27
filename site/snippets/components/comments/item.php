@@ -1,7 +1,6 @@
 <?php
 
 /** @var \RealTroll\Comments\CommentPage $comment */
-/** @var IntlDateFormatter $dateFormatter */
 /** @var bool $isReply */
 /** @var bool $withReply */
 
@@ -27,7 +26,7 @@ $hasReplyButton = ($withReply ?? true) === true;
     <time
       datetime="<?= $comment->date()->toDate('c') ?>"
       class="label-caps shrink-0 ml-auto text-xs text-contrast-medium"
-    ><?= $comment->date()->toDate($dateFormatter) ?></time>
+    ><?= $comment->date()->toLocalizedDate(IntlDateFormatter::MEDIUM, IntlDateFormatter::SHORT) ?></time>
   </div>
 
   <div class="p-lg bg-white border-2 border-primary-700<?= $isReply ? '' : ' shadow-solid md:p-xl' ?>">

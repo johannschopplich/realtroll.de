@@ -2,8 +2,6 @@
 
 /** @var \Kirby\Cms\Page $page */
 
-$dateFormatter = dateFormatter();
-
 $perPage = 20;
 $allArticles = collection('articles');
 $articles = $allArticles->paginate($perPage);
@@ -71,7 +69,7 @@ snippet('layouts/default', [
 
           <header class="mb-xl">
             <p class="label-caps mb-1 text-sm text-contrast-medium">
-              <time datetime="<?= $article->date()->toDate('c') ?>"><?= $article->date()->toDate($dateFormatter) ?></time>
+              <time datetime="<?= $article->date()->toDate('c') ?>"><?= $article->date()->toLocalizedDate() ?></time>
             </p>
             <h2 class="font-heading text-xl leading-none text-primary-700">
               <a href="<?= $article->url() ?>" class="link-default"><?= $article->title()->escape() ?></a>

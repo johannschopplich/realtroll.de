@@ -4,8 +4,6 @@ $blog = page('blog');
 $posts = $blog?->children()->listed()->sortBy('date', 'desc')->limit(3);
 if (!$posts || $posts->count() === 0) return;
 
-$dateFormatter = dateFormatter();
-
 ?>
 <section class="content-lg mt-8xl">
   <header class="flex items-center justify-between gap-lg mb-5xl">
@@ -36,7 +34,7 @@ $dateFormatter = dateFormatter();
           "
         >
           <p class="label-caps mb-1 text-xs text-contrast-medium">
-            <time datetime="<?= $post->date()->toDate('c') ?>"><?= $post->date()->toDate($dateFormatter) ?></time>
+            <time datetime="<?= $post->date()->toDate('c') ?>"><?= $post->date()->toLocalizedDate() ?></time>
           </p>
           <h3 class="hyphenate mb-2 font-heading text-lg leading-tight text-balance text-primary-700"><?= $post->title()->escape() ?></h3>
           <?php if ($lead): ?>

@@ -4,8 +4,6 @@
 
 snippet('layouts/default', slots: true);
 
-$dateFormatter = dateFormatter();
-
 $directionClass = 'label-caps block mb-0.5 text-xs leading-none text-theme-base';
 $titleClass = 'line-clamp-2 w-full text-sm font-medium leading-tight text-balance';
 
@@ -16,7 +14,7 @@ $titleClass = 'line-clamp-2 w-full text-sm font-medium leading-tight text-balanc
     'align' => 'left',
     'class' => 'mb-7xl',
     'titleClass' => 'hyphenate',
-    'eyebrow' => '<time datetime="' . $page->date()->toDate('c') . '">' . $page->date()->toDate($dateFormatter) . '</time>',
+    'eyebrow' => '<time datetime="' . $page->date()->toDate('c') . '">' . $page->date()->toLocalizedDate() . '</time>',
     'title' => $page->title()->value()
   ]) ?>
 

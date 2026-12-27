@@ -130,7 +130,6 @@ App::plugin('realtroll/comments', [
                 return Response::json([
                     'html' => snippet('components/comments/thread', [
                         'comments'        => $article->comments()->sortBy('date', 'asc'),
-                        'dateFormatter'   => dateFormatter(IntlDateFormatter::MEDIUM, IntlDateFormatter::SHORT),
                         'acceptsComments' => $article->acceptsComments(),
                     ], true),
                     'anchor' => $comment->anchor(),

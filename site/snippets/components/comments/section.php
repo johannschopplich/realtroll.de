@@ -7,8 +7,6 @@ $acceptsComments = $page->acceptsComments();
 
 if ($acceptsComments === false && $comments->count() === 0) return;
 
-$dateFormatter = dateFormatter(IntlDateFormatter::MEDIUM, IntlDateFormatter::SHORT);
-
 ?>
 <comment-section
   class="block"
@@ -19,7 +17,6 @@ $dateFormatter = dateFormatter(IntlDateFormatter::MEDIUM, IntlDateFormatter::SHO
 <section id="kommentare">
   <?php snippet('components/comments/thread', [
     'comments' => $comments,
-    'dateFormatter' => $dateFormatter,
     'acceptsComments' => $acceptsComments
   ]) ?>
   <?php if ($acceptsComments === true): ?>

@@ -1,7 +1,6 @@
 <?php
 
 /** @var \Kirby\Cms\Pages $comments */
-/** @var IntlDateFormatter $dateFormatter */
 /** @var bool $acceptsComments */
 
 $count = $comments->count();
@@ -15,7 +14,6 @@ $count = $comments->count();
 
   <?php snippet('components/comments/list', [
     'comments' => $comments,
-    'dateFormatter' => $dateFormatter,
     'withReply' => $acceptsComments
   ]) ?>
 </div>

@@ -2,23 +2,12 @@
 
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
+use Kirby\Content\Field;
 use RealTroll\Website\ResendEmail;
 
 load([
     'RealTroll\\Website\\ResendEmail' => 'classes/ResendEmail.php',
 ], __DIR__);
-
-if (!function_exists('dateFormatter')) {
-    function dateFormatter(
-        int $dateType = IntlDateFormatter::LONG,
-        int $timeType = IntlDateFormatter::NONE
-    ): IntlDateFormatter {
-        static $formatters = [];
-        $locale = App::instance()->languageCode() ?? 'de';
-        $key = "{$locale}:{$dateType}:{$timeType}";
-        return $formatters[$key] ??= IntlDateFormatter::create($locale, $dateType, $timeType);
-    }
-}
 
 App::plugin('realtroll/website', [
     'components' => [
@@ -65,6 +54,20 @@ App::plugin('realtroll/website', [
             }
 
             return ['itemListElement' => $items];
+        }
+    ],
+    'fieldMethods' => [
+        'toLocalizedDate' => function (
+            Field $field,
+            int $dateType = IntlDateFormatter::LONG,
+            int $timeType = IntlDateFormatter::NONE
+        ): string|null {
+            static $formatters = [];
+            $locale = App::instance()->languageCode() ?? 'de';
+            $key = "{$locale}:{$dateType}:{$timeType}";
+            $formatters[$key] ??= new IntlDateFormatter($locale, $dateType, $timeType);
+
+            return $field->toDate($formatters[$key]);
         }
     ]
 ]);
