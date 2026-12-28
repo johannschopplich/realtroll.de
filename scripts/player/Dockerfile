@@ -10,8 +10,8 @@ RUN apt-get update \
 
 # The libraries change rarely, so they get their own cached layer.
 # The buildscripts clone liblcf from its default branch.
-ARG BUILDSCRIPTS_REF=84cf2f449a0d1c09f17d2bbf3d28f4f573aa718a
-ARG LIBLCF_REF=6854310c3432e553fd4ae672ce861899c80c3bd0
+ARG BUILDSCRIPTS_REF=5b0a7bc1e16c5eb3c06ff14c63b6aef9293df3fb
+ARG LIBLCF_REF=0.8.2
 WORKDIR /buildscripts
 RUN git init -q \
   && git fetch -q --depth 1 https://github.com/EasyRPG/buildscripts.git "$BUILDSCRIPTS_REF" \
@@ -24,7 +24,7 @@ RUN git init -q \
   && ./3_cleanup.sh
 
 ARG PLAYER_REPO=https://github.com/EasyRPG/Player.git
-ARG PLAYER_REF=a99ca834b8560f6a39a4df5de2d3972523ba2f30
+ARG PLAYER_REF=0.8.2
 WORKDIR /player
 RUN git init -q \
   && git fetch -q --depth 1 "$PLAYER_REPO" "$PLAYER_REF" \
